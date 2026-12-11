@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* Pirms pirmā kadra: js klase, valoda (?lang → localStorage → ru), sākuma ekrāna stāvoklis (sessionStorage; ?ievads=1 / ?aploksne=1 rāda atkal) */
+    (function () {
+      var d = document.documentElement;
+      d.className += " js";
+      try {
+        var q = new URLSearchParams(location.search);
+        var l = q.get("lang"), s = localStorage.getItem("ms.lang");
+        d.lang = (l === "en" || l === "ru") ? l : (s === "en" ? "en" : "ru");
+        if (q.get("ievads") === "1" || q.get("aploksne") === "1") { sessionStorage.removeItem("ms.atverts"); }
+        if (q.get("atverts") === "1") { sessionStorage.setItem("ms.atverts", "1"); }   /* dev/QA: izlaiž sākuma ekrānu */
+        if (q.get("qa") === "1") { d.classList.add("qa"); }   /* QA kadri: animācijas/pārejas 0 ms */
+        d.classList.add(sessionStorage.getItem("ms.atverts") === "1" ? "atverts" : "gate");
+      } catch (e) { d.classList.add("gate"); }
+    })();
+  </script>
+  <title>Marianna &amp; Samuel, 27.07.2027</title>
+  <meta name="description" content="Приглашение на свадьбу Marianna & Samuel, 27 июля 2027, поместье Румене">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F6F4EF">
+  <meta property="og:title" content="Marianna & Samuel, 27.07.2027">
+  <meta property="og:image" content="img/og.jpg">
+  <link rel="preload" href="fonts/noto-serif-display-extracondensed-300-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/noto-serif-display-extracondensed-300-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-normal-200-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-normal-200-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/fluid-scale.css">
+  <link rel="stylesheet" href="css/primitives.css">
+  <link rel="stylesheet" href="css/komponentes.css">
+  <link rel="stylesheet" href="css/nav-burger.css">
+  <link rel="stylesheet" href="css/ievads.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<!-- v13: rokraksts = ITC Edwardian Script kā kontūras (tools/fonti-v13.py vardi; fonta fails lapā neiet) + programmas ikonas -->
+<!-- edw:defs --><svg class="edw-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="edw-marianna" d="M2599 -1270Q2599 -1265 2572 -1251Q2455 -1189 2366 -1072Q2277 -955 2163 -713Q1997 -361 1866 -207Q1736 -53 1544 14Q1633 27 1681 27Q1835 27 1928 -38Q2020 -104 2189 -332Q2200 -346 2206 -346Q2210 -345 2210 -340Q2210 -330 2116 -211Q2001 -65 1910 -12Q1820 41 1688 41Q1606 41 1511 23Q1444 45 1374 45Q1321 45 1321 25Q1321 0 1395 0Q1436 0 1503 10H1516Q1622 -28 1696 -110Q1769 -193 1872 -389Q2081 -786 2203 -951Q2321 -1109 2486 -1221Q2569 -1276 2593 -1276Q2599 -1276 2599 -1270ZM3080 -999Q3080 -960 3072 -924Q3063 -887 3054 -887Q3047 -887 3047 -893Q3048 -897 3049 -901Q3064 -936 3064 -995Q3064 -1128 2958 -1220Q2852 -1313 2699 -1313Q2452 -1313 2193 -1071Q2091 -976 2017 -886Q1946 -801 1739 -526Q1433 -121 1237 -20Q1149 25 1124 25Q1118 25 1118 18Q1119 17 1139 2Q1237 -71 1295 -194Q1349 -307 1489 -729Q1608 -1089 1761 -1245Q1767 -1251 1767 -1255Q1754 -1259 1708 -1212Q1559 -1064 1358 -680Q1234 -444 1140 -322Q1047 -201 918 -109Q706 43 492 43Q353 43 266 -16Q178 -74 178 -166Q178 -218 208 -254Q238 -289 283 -289Q348 -289 348 -225Q348 -192 327 -168Q306 -145 276 -145Q227 -145 227 -199Q227 -219 219 -219Q203 -219 203 -164Q203 -82 284 -30Q366 23 494 23Q755 23 1006 -248Q1107 -357 1177 -460Q1247 -564 1456 -911Q1544 -1058 1654 -1178Q1765 -1298 1812 -1298Q1819 -1298 1819 -1292Q1818 -1288 1815 -1284Q1722 -1182 1647 -899Q1535 -484 1436 -295Q1338 -111 1184 -16Q1180 -15 1180 -12Q1181 -11 1184 -10Q1207 -10 1296 -74Q1404 -150 1495 -256Q1586 -362 1825 -690Q1994 -922 2094 -1030Q2193 -1137 2314 -1219Q2503 -1346 2695 -1346Q2863 -1346 2972 -1248Q3080 -1150 3080 -999ZM1495 -1055Q1495 -1033 1438 -969Q1352 -872 1272 -872Q1217 -872 1179 -912Q1141 -953 1141 -1012Q1141 -1069 1182 -1149Q1233 -1249 1233 -1290Q1233 -1341 1185 -1372Q1137 -1403 1059 -1403Q836 -1403 640 -1223Q444 -1043 444 -840Q444 -735 508 -668Q573 -602 674 -602Q764 -602 856 -654Q949 -705 1006 -786Q1010 -791 1012 -791Q1020 -791 1020 -782Q1020 -762 956 -705Q824 -586 670 -586Q562 -586 494 -656Q426 -726 426 -838Q426 -1055 626 -1237Q827 -1419 1065 -1419Q1163 -1419 1218 -1370Q1274 -1321 1274 -1235Q1274 -1171 1210 -1040Q1188 -994 1188 -967Q1188 -891 1270 -891Q1319 -891 1380 -938Q1440 -985 1477 -1053Q1482 -1063 1487 -1063Q1495 -1063 1495 -1055ZM2892 -313Q2892 -292 2746 -119Q2628 23 2560 23Q2514 23 2485 -12Q2456 -46 2456 -98Q2456 -152 2488 -215Q2388 -75 2335 -26Q2282 23 2232 23Q2179 23 2143 -22Q2107 -68 2107 -137Q2107 -329 2378 -477Q2497 -543 2570 -543Q2632 -543 2632 -483Q2632 -466 2624 -438L2675 -535Q2705 -528 2728 -528Q2755 -528 2798 -535L2621 -242Q2529 -88 2529 -39Q2529 8 2568 8Q2608 8 2696 -84Q2784 -175 2875 -309Q2881 -319 2886 -319Q2892 -319 2892 -313ZM2617 -479Q2617 -528 2572 -528Q2480 -528 2330 -348Q2181 -168 2181 -57Q2181 8 2239 8Q2308 8 2478 -221Q2617 -409 2617 -479ZM3464 -313Q3464 -305 3404 -240Q3328 -156 3261 -156Q3185 -156 3185 -244Q3185 -272 3197 -315Q3134 -260 3094 -206Q3055 -152 2958 14Q2905 10 2896 10Q2892 10 2835 14L2999 -252Q3122 -452 3122 -500Q3122 -528 3099 -528Q3043 -528 2896 -313Q2887 -299 2880 -299Q2876 -300 2876 -305Q2877 -310 2880 -313L2898 -338Q3052 -543 3107 -543Q3187 -543 3187 -440Q3187 -363 3105 -236Q3157 -296 3204 -334Q3242 -423 3298 -483Q3355 -543 3400 -543Q3431 -543 3431 -516Q3431 -468 3292 -379Q3270 -365 3226 -338L3214 -328Q3200 -282 3200 -252Q3200 -168 3263 -168Q3341 -168 3433 -297Q3453 -319 3458 -319Q3464 -319 3464 -313ZM3791 -727Q3791 -692 3762 -662Q3732 -631 3697 -631Q3652 -631 3652 -676Q3652 -709 3683 -740Q3714 -770 3748 -770Q3791 -770 3791 -727ZM3805 -313Q3804 -310 3795 -297L3752 -238Q3564 23 3465 23Q3418 23 3386 -10Q3355 -44 3355 -94Q3355 -152 3424 -270L3580 -535Q3611 -528 3629 -528Q3656 -528 3705 -535L3478 -162Q3429 -81 3429 -37Q3429 8 3476 8Q3565 8 3789 -309Q3794 -319 3799 -319Q3805 -319 3805 -313ZM4510 -313Q4510 -292 4364 -119Q4246 23 4178 23Q4132 23 4103 -12Q4074 -46 4074 -98Q4074 -152 4106 -215Q4006 -75 3953 -26Q3900 23 3850 23Q3797 23 3761 -22Q3725 -68 3725 -137Q3725 -329 3996 -477Q4115 -543 4188 -543Q4250 -543 4250 -483Q4250 -466 4242 -438L4293 -535Q4323 -528 4346 -528Q4373 -528 4416 -535L4239 -242Q4147 -88 4147 -39Q4147 8 4186 8Q4226 8 4314 -84Q4402 -175 4493 -309Q4499 -319 4504 -319Q4510 -319 4510 -313ZM4235 -479Q4235 -528 4190 -528Q4098 -528 3948 -348Q3799 -168 3799 -57Q3799 8 3857 8Q3926 8 4096 -221Q4235 -409 4235 -479ZM5313 -313Q5313 -292 5168 -119Q5049 23 4981 23Q4936 23 4906 -12Q4875 -47 4875 -98Q4875 -143 4894 -182Q4912 -220 4990 -334Q5071 -454 5071 -487Q5071 -528 5028 -528Q4882 -528 4578 14Q4529 10 4519 10Q4484 10 4453 14L4609 -233Q4742 -445 4742 -498Q4742 -528 4717 -528Q4666 -528 4516 -313Q4507 -300 4502 -299Q4497 -299 4496 -305Q4497 -310 4500 -313L4519 -338Q4672 -543 4725 -543Q4759 -543 4783 -512Q4807 -481 4807 -438Q4807 -374 4732 -260Q4850 -423 4914 -483Q4977 -543 5031 -543Q5075 -543 5105 -507Q5135 -471 5135 -418Q5135 -351 5043 -213Q4949 -72 4949 -33Q4949 8 4990 8Q5079 8 5297 -309Q5302 -319 5307 -319Q5313 -319 5313 -313ZM6114 -313Q6114 -292 5969 -119Q5850 23 5782 23Q5737 23 5706 -12Q5676 -47 5676 -98Q5676 -143 5694 -182Q5713 -220 5791 -334Q5872 -454 5872 -487Q5872 -528 5829 -528Q5683 -528 5379 14Q5330 10 5320 10Q5285 10 5254 14L5410 -233Q5543 -445 5543 -498Q5543 -528 5518 -528Q5467 -528 5317 -313Q5308 -300 5303 -299Q5298 -299 5297 -305Q5298 -310 5301 -313L5320 -338Q5473 -543 5526 -543Q5560 -543 5584 -512Q5608 -481 5608 -438Q5608 -374 5533 -260Q5651 -423 5714 -483Q5778 -543 5832 -543Q5876 -543 5906 -507Q5936 -471 5936 -418Q5936 -351 5844 -213Q5750 -72 5750 -33Q5750 8 5791 8Q5880 8 6098 -309Q6103 -319 6108 -319Q6114 -319 6114 -313ZM6817 -313Q6817 -292 6671 -119Q6553 23 6485 23Q6439 23 6410 -12Q6381 -46 6381 -98Q6381 -152 6413 -215Q6313 -75 6260 -26Q6207 23 6157 23Q6104 23 6068 -22Q6032 -68 6032 -137Q6032 -329 6303 -477Q6422 -543 6495 -543Q6557 -543 6557 -483Q6557 -466 6549 -438L6600 -535Q6630 -528 6653 -528Q6680 -528 6723 -535L6546 -242Q6454 -88 6454 -39Q6454 8 6493 8Q6533 8 6621 -84Q6709 -175 6800 -309Q6806 -319 6811 -319Q6817 -319 6817 -313ZM6542 -479Q6542 -528 6497 -528Q6405 -528 6256 -348Q6106 -168 6106 -57Q6106 8 6164 8Q6233 8 6403 -221Q6542 -409 6542 -479Z"/><path id="edw-samuel" d="M2036 -1307Q2036 -1259 1940 -1168Q1843 -1078 1704 -995Q1686 -938 1651 -788Q1595 -553 1548 -454Q1501 -356 1393 -254Q1081 41 694 41Q583 41 498 4Q451 96 451 164Q451 250 508 322Q514 328 514 336Q514 344 504 344Q481 344 454 282Q428 220 428 166Q428 88 479 -6Q270 -114 270 -377Q270 -546 370 -713Q470 -880 651 -1014Q882 -1184 1108 -1184Q1231 -1184 1304 -1115Q1376 -1046 1376 -928Q1376 -865 1358 -797Q1505 -895 1618 -963Q1690 -1120 1799 -1233Q1908 -1346 1989 -1346Q2036 -1346 2036 -1307ZM2017 -1305Q2017 -1329 1989 -1329Q1922 -1329 1840 -1236Q1757 -1144 1712 -1020Q1844 -1101 1930 -1182Q2017 -1263 2017 -1305ZM1323 -752 1257 -707Q880 -447 713 -274Q755 -252 803 -252Q943 -252 1096 -399Q1249 -546 1323 -752ZM1606 -936Q1489 -862 1350 -768Q1284 -556 1118 -396Q953 -236 801 -236Q755 -236 700 -260Q587 -143 508 -14Q590 23 694 23Q882 23 1058 -84Q1234 -190 1360 -379Q1419 -467 1453 -542Q1487 -618 1563 -827Q1581 -879 1606 -936ZM1358 -932Q1358 -1037 1292 -1101Q1225 -1165 1116 -1165Q847 -1165 596 -885Q344 -605 344 -305Q344 -108 489 -25Q557 -137 684 -270Q618 -327 618 -406Q618 -466 656 -508Q694 -551 748 -551Q815 -551 815 -489Q815 -457 790 -434Q765 -410 731 -410Q682 -410 682 -457Q682 -472 692 -489Q696 -502 696 -504Q696 -510 690 -510Q673 -510 655 -474Q637 -438 637 -403Q637 -337 698 -285Q899 -497 1333 -780Q1358 -868 1358 -932ZM2337 -313Q2337 -292 2191 -119Q2073 23 2005 23Q1959 23 1930 -12Q1901 -46 1901 -98Q1901 -152 1933 -215Q1833 -75 1780 -26Q1727 23 1677 23Q1624 23 1588 -22Q1552 -68 1552 -137Q1552 -329 1823 -477Q1942 -543 2015 -543Q2077 -543 2077 -483Q2077 -466 2069 -438L2120 -535Q2150 -528 2173 -528Q2200 -528 2243 -535L2066 -242Q1974 -88 1974 -39Q1974 8 2013 8Q2053 8 2141 -84Q2229 -175 2320 -309Q2326 -319 2331 -319Q2337 -319 2337 -313ZM2062 -479Q2062 -528 2017 -528Q1925 -528 1776 -348Q1626 -168 1626 -57Q1626 8 1684 8Q1753 8 1923 -221Q2062 -409 2062 -479ZM3451 -313Q3450 -310 3441 -297L3398 -238Q3210 23 3120 23Q3073 23 3043 -12Q3013 -47 3013 -102Q3013 -158 3051 -223Q3058 -235 3124 -330Q3208 -450 3208 -487Q3208 -528 3167 -528Q3035 -528 2714 14Q2694 10 2659 10Q2618 10 2589 14L2731 -211Q2870 -433 2870 -483Q2870 -528 2833 -528Q2778 -528 2653 -370Q2528 -212 2405 14Q2382 10 2346 10Q2307 10 2278 14L2421 -211Q2569 -443 2569 -498Q2569 -528 2546 -528Q2497 -528 2343 -313Q2333 -299 2327 -299Q2323 -300 2323 -305Q2323 -314 2415 -430Q2505 -543 2554 -543Q2586 -543 2609 -512Q2632 -482 2632 -440Q2632 -382 2573 -279Q2753 -543 2841 -543Q2883 -543 2910 -509Q2937 -475 2937 -424Q2937 -367 2884 -279Q3074 -543 3169 -543Q3212 -543 3242 -506Q3271 -469 3271 -416Q3271 -354 3222 -271Q3221 -270 3136 -143Q3087 -71 3087 -33Q3087 8 3128 8Q3206 8 3386 -244L3417 -287L3435 -309Q3440 -319 3445 -319Q3451 -319 3451 -313ZM4094 -313Q4094 -290 3949 -119Q3829 23 3759 23Q3715 23 3684 -12Q3654 -48 3654 -98Q3654 -137 3693 -207L3673 -180Q3581 -62 3538 -22Q3491 23 3449 23Q3405 23 3375 -12Q3345 -46 3345 -96Q3345 -154 3390 -229L3572 -535Q3606 -528 3625 -528Q3644 -528 3693 -535L3455 -143Q3419 -83 3419 -37Q3419 8 3457 8Q3558 8 3781 -369L3879 -535Q3910 -528 3931 -528Q3956 -528 4002 -535L3842 -274Q3728 -88 3728 -35Q3728 8 3769 8Q3849 8 4029 -244L4060 -287L4078 -309Q4083 -319 4088 -319Q4094 -319 4094 -313ZM4598 -313Q4598 -310 4580 -287L4537 -233Q4330 23 4182 23Q4112 23 4064 -28Q4017 -78 4017 -154Q4017 -334 4268 -471Q4400 -543 4483 -543Q4519 -543 4544 -522Q4570 -500 4570 -469Q4570 -397 4476 -346Q4382 -296 4162 -252Q4094 -149 4094 -80Q4094 6 4187 6Q4345 6 4574 -303Q4586 -319 4594 -319Q4598 -318 4598 -313ZM4514 -498Q4514 -530 4479 -530Q4426 -530 4340 -456Q4253 -383 4170 -266Q4314 -303 4414 -370Q4514 -438 4514 -498ZM5123 -1022Q4703 -323 4634 -200Q4564 -77 4564 -37Q4564 8 4602 8Q4686 8 4910 -309Q4915 -319 4922 -319Q4926 -318 4926 -313Q4926 -307 4916 -297L4873 -238Q4684 23 4594 23Q4551 23 4524 -10Q4496 -42 4496 -92Q4496 -147 4522 -198Q4547 -250 4695 -496Q4876 -797 5000 -1018Q5030 -1010 5053 -1010Q5091 -1010 5123 -1022Z"/><path id="edw-amp" d="M47 -99Q47 -131 63 -156Q79 -181 104 -202Q129 -223 157 -242Q185 -262 211 -284Q236 -305 252 -330Q267 -356 267 -388Q267 -421 251 -439Q234 -457 207 -457Q181 -457 168 -441Q155 -425 155 -392Q155 -353 172 -313Q189 -273 218 -234Q248 -195 285 -159Q323 -123 363 -93Q411 -57 452 -36Q492 -14 517 -9Q521 -8 520 -4Q520 0 517 0Q499 0 475 0Q450 0 425 0Q417 0 402 -6Q387 -12 364 -27Q340 -42 305 -70Q271 -98 236 -132Q201 -165 172 -201Q143 -237 125 -272Q116 -292 110 -312Q104 -331 104 -351Q104 -385 120 -413Q136 -441 164 -457Q193 -474 232 -474Q255 -474 275 -467Q296 -460 309 -444Q322 -428 322 -401Q322 -370 306 -347Q290 -324 265 -305Q240 -285 212 -267Q184 -249 159 -229Q134 -210 118 -186Q102 -162 102 -130Q102 -100 118 -74Q134 -49 163 -33Q191 -17 229 -17Q262 -17 289 -31Q316 -44 335 -67Q354 -90 364 -120Q374 -151 374 -185Q374 -215 363 -231Q353 -247 319 -247Q318 -247 317 -251Q317 -256 319 -256L479 -257Q482 -257 482 -252Q482 -248 479 -248Q455 -248 443 -243Q431 -238 426 -228Q420 -217 416 -201Q409 -177 398 -149Q388 -121 371 -93Q354 -65 329 -42Q304 -19 270 -5Q235 9 189 9Q140 9 109 -7Q77 -22 62 -47Q47 -72 47 -99Z"/><path id="edw-mono" d="M2599 -1270Q2599 -1265 2572 -1251Q2455 -1189 2366 -1072Q2277 -955 2163 -713Q1997 -361 1866 -207Q1736 -53 1544 14Q1633 27 1681 27Q1835 27 1928 -38Q2020 -104 2189 -332Q2200 -346 2206 -346Q2210 -345 2210 -340Q2210 -330 2116 -211Q2001 -65 1910 -12Q1820 41 1688 41Q1606 41 1511 23Q1444 45 1374 45Q1321 45 1321 25Q1321 0 1395 0Q1436 0 1503 10H1516Q1622 -28 1696 -110Q1769 -193 1872 -389Q2081 -786 2203 -951Q2321 -1109 2486 -1221Q2569 -1276 2593 -1276Q2599 -1276 2599 -1270ZM3080 -999Q3080 -960 3072 -924Q3063 -887 3054 -887Q3047 -887 3047 -893Q3048 -897 3049 -901Q3064 -936 3064 -995Q3064 -1128 2958 -1220Q2852 -1313 2699 -1313Q2452 -1313 2193 -1071Q2091 -976 2017 -886Q1946 -801 1739 -526Q1433 -121 1237 -20Q1149 25 1124 25Q1118 25 1118 18Q1119 17 1139 2Q1237 -71 1295 -194Q1349 -307 1489 -729Q1608 -1089 1761 -1245Q1767 -1251 1767 -1255Q1754 -1259 1708 -1212Q1559 -1064 1358 -680Q1234 -444 1140 -322Q1047 -201 918 -109Q706 43 492 43Q353 43 266 -16Q178 -74 178 -166Q178 -218 208 -254Q238 -289 283 -289Q348 -289 348 -225Q348 -192 327 -168Q306 -145 276 -145Q227 -145 227 -199Q227 -219 219 -219Q203 -219 203 -164Q203 -82 284 -30Q366 23 494 23Q755 23 1006 -248Q1107 -357 1177 -460Q1247 -564 1456 -911Q1544 -1058 1654 -1178Q1765 -1298 1812 -1298Q1819 -1298 1819 -1292Q1818 -1288 1815 -1284Q1722 -1182 1647 -899Q1535 -484 1436 -295Q1338 -111 1184 -16Q1180 -15 1180 -12Q1181 -11 1184 -10Q1207 -10 1296 -74Q1404 -150 1495 -256Q1586 -362 1825 -690Q1994 -922 2094 -1030Q2193 -1137 2314 -1219Q2503 -1346 2695 -1346Q2863 -1346 2972 -1248Q3080 -1150 3080 -999ZM1495 -1055Q1495 -1033 1438 -969Q1352 -872 1272 -872Q1217 -872 1179 -912Q1141 -953 1141 -1012Q1141 -1069 1182 -1149Q1233 -1249 1233 -1290Q1233 -1341 1185 -1372Q1137 -1403 1059 -1403Q836 -1403 640 -1223Q444 -1043 444 -840Q444 -735 508 -668Q573 -602 674 -602Q764 -602 856 -654Q949 -705 1006 -786Q1010 -791 1012 -791Q1020 -791 1020 -782Q1020 -762 956 -705Q824 -586 670 -586Q562 -586 494 -656Q426 -726 426 -838Q426 -1055 626 -1237Q827 -1419 1065 -1419Q1163 -1419 1218 -1370Q1274 -1321 1274 -1235Q1274 -1171 1210 -1040Q1188 -994 1188 -967Q1188 -891 1270 -891Q1319 -891 1380 -938Q1440 -985 1477 -1053Q1482 -1063 1487 -1063Q1495 -1063 1495 -1055ZM2326 -359Q2326 -391 2342 -416Q2358 -441 2383 -462Q2408 -483 2436 -502Q2464 -522 2490 -544Q2515 -565 2531 -590Q2546 -616 2546 -648Q2546 -681 2530 -699Q2513 -717 2486 -717Q2460 -717 2447 -701Q2434 -685 2434 -652Q2434 -613 2451 -573Q2468 -533 2497 -494Q2527 -455 2564 -419Q2602 -383 2642 -353Q2690 -317 2731 -296Q2771 -274 2796 -269Q2800 -268 2799 -264Q2799 -260 2796 -260Q2778 -260 2754 -260Q2729 -260 2704 -260Q2696 -260 2681 -266Q2666 -272 2643 -287Q2619 -302 2584 -330Q2550 -358 2515 -392Q2480 -425 2451 -461Q2422 -497 2404 -532Q2395 -552 2389 -572Q2383 -591 2383 -611Q2383 -645 2399 -673Q2415 -701 2443 -717Q2472 -734 2511 -734Q2534 -734 2554 -727Q2575 -720 2588 -704Q2601 -688 2601 -661Q2601 -630 2585 -607Q2569 -584 2544 -565Q2519 -545 2491 -527Q2463 -509 2438 -489Q2413 -470 2397 -446Q2381 -422 2381 -390Q2381 -360 2397 -334Q2413 -309 2442 -293Q2470 -277 2508 -277Q2541 -277 2568 -291Q2595 -304 2614 -327Q2633 -350 2643 -380Q2653 -411 2653 -445Q2653 -475 2642 -491Q2632 -507 2598 -507Q2597 -507 2596 -511Q2596 -516 2598 -516L2758 -517Q2761 -517 2761 -512Q2761 -508 2758 -508Q2734 -508 2722 -503Q2710 -498 2705 -488Q2699 -477 2695 -461Q2688 -437 2677 -409Q2667 -381 2650 -353Q2633 -325 2608 -302Q2583 -279 2549 -265Q2514 -251 2468 -251Q2419 -251 2388 -267Q2356 -282 2341 -307Q2326 -332 2326 -359ZM4696 -1307Q4696 -1259 4600 -1168Q4503 -1078 4364 -995Q4346 -938 4311 -788Q4255 -553 4208 -454Q4161 -356 4053 -254Q3741 41 3354 41Q3243 41 3158 4Q3111 96 3111 164Q3111 250 3168 322Q3174 328 3174 336Q3174 344 3164 344Q3141 344 3114 282Q3088 220 3088 166Q3088 88 3139 -6Q2930 -114 2930 -377Q2930 -546 3030 -713Q3130 -880 3311 -1014Q3542 -1184 3768 -1184Q3891 -1184 3964 -1115Q4036 -1046 4036 -928Q4036 -865 4018 -797Q4165 -895 4278 -963Q4350 -1120 4459 -1233Q4568 -1346 4649 -1346Q4696 -1346 4696 -1307ZM4677 -1305Q4677 -1329 4649 -1329Q4582 -1329 4500 -1236Q4417 -1144 4372 -1020Q4504 -1101 4590 -1182Q4677 -1263 4677 -1305ZM3983 -752 3917 -707Q3540 -447 3373 -274Q3415 -252 3463 -252Q3603 -252 3756 -399Q3909 -546 3983 -752ZM4266 -936Q4149 -862 4010 -768Q3944 -556 3778 -396Q3613 -236 3461 -236Q3415 -236 3360 -260Q3247 -143 3168 -14Q3250 23 3354 23Q3542 23 3718 -84Q3894 -190 4020 -379Q4079 -467 4113 -542Q4147 -618 4223 -827Q4241 -879 4266 -936ZM4018 -932Q4018 -1037 3952 -1101Q3885 -1165 3776 -1165Q3507 -1165 3256 -885Q3004 -605 3004 -305Q3004 -108 3149 -25Q3217 -137 3344 -270Q3278 -327 3278 -406Q3278 -466 3316 -508Q3354 -551 3408 -551Q3475 -551 3475 -489Q3475 -457 3450 -434Q3425 -410 3391 -410Q3342 -410 3342 -457Q3342 -472 3352 -489Q3356 -502 3356 -504Q3356 -510 3350 -510Q3333 -510 3315 -474Q3297 -438 3297 -403Q3297 -337 3358 -285Q3559 -497 3993 -780Q4018 -868 4018 -932Z"/></defs></svg><!-- /edw -->
+<svg class="ik-defs" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="ik-atslega" viewBox="0 0 24 24"><circle cx="7.4" cy="7.4" r="3.9"/><circle cx="7.4" cy="7.4" r="1.3"/><path d="M10.2 10.2 19.6 19.6M15.9 15.9l1.9-1.9M18.4 18.4l1.9-1.9"/></symbol><symbol id="ik-glazes" viewBox="0 0 24 24"><g transform="translate(7.1 19.2) rotate(12)"><path d="M-2 -14C-2 -9 -1 -6.4 0 -6 1 -6.4 2 -9 2 -14ZM0 -6V0M-2.3 0H2.3M-1.8 -11.2H1.8"/></g><g transform="translate(16.9 19.2) rotate(-12)"><path d="M-2 -14C-2 -9 -1 -6.4 0 -6 1 -6.4 2 -9 2 -14ZM0 -6V0M-2.3 0H2.3M-1.8 -11.2H1.8"/></g><path d="M12 1.6V3.4M9.3 2.4l.9 1.3M14.7 2.4l-.9 1.3"/></symbol><symbol id="ik-gredzeni" viewBox="0 0 24 24"><circle cx="9.3" cy="14.6" r="5.4"/><circle cx="14.7" cy="14.6" r="5.4"/><path d="M13.1 7.3 14.7 5.6 16.3 7.3 14.7 9.2ZM13.1 7.3H16.3"/></symbol><symbol id="ik-pudele" viewBox="0 0 24 24"><g transform="rotate(25 12 13)"><path d="M10.9 3.6H13.1V7.2C13.1 8.6 15 9.4 15 11.6V21Q15 22 14 22H10Q9 22 9 21V11.6C9 9.4 10.9 8.6 10.9 7.2ZM10.9 5.8H13.1M9 14.4H15M9 18H15"/></g><circle cx="18.6" cy="3.1" r=".7"/><circle cx="20.4" cy="5.6" r=".55"/><circle cx="16.9" cy="1.5" r=".45"/></symbol><symbol id="ik-skivis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.7"/><circle cx="12" cy="12" r="3.7"/><path d="M1.9 3.6V7.4M3.3 3.6V7.4M4.7 3.6V7.4M1.9 7.4Q1.9 9.7 3.3 9.7 4.7 9.7 4.7 7.4M3.3 9.7V20.4M20.3 20.4V3.6C21.9 4.6 22.3 8.6 21.7 11.6H20.3"/></symbol><symbol id="ik-torte" viewBox="0 0 24 24"><path d="M9 6.6H15V10.6H9ZM7 10.6H17V15H7ZM5 15H19V20.2H5ZM3.4 20.2H20.6M5 16.6Q6.75 18.1 8.5 16.6 10.25 18.1 12 16.6 13.75 18.1 15.5 16.6 17.25 18.1 19 16.6M12 5.4C10.2 4.2 10.5 2.4 11.4 2.4 11.8 2.4 12 2.9 12 2.9S12.2 2.4 12.6 2.4C13.5 2.4 13.8 4.2 12 5.4Z"/></symbol><symbol id="ik-dzirksteles" viewBox="0 0 24 24"><path d="M10.6 22L6.36 9.81M13.4 22L17.64 9.81M5.8 6.95L5.8 5.3M6.68 7.32L7.36 6.64M7.05 8.2L8.7 8.2M6.68 9.08L7.36 9.76M5.8 9.45L5.8 11.1M4.92 9.08L4.24 9.76M4.55 8.2L2.9 8.2M4.92 7.32L4.24 6.64M18.2 6.95L18.2 5.3M19.08 7.32L19.76 6.64M19.45 8.2L21.1 8.2M19.08 9.08L19.76 9.76M18.2 9.45L18.2 11.1M17.32 9.08L16.64 9.76M16.95 8.2L15.3 8.2M17.32 7.32L16.64 6.64"/><circle cx="12" cy="4.6" r=".45"/></symbol><symbol id="ik-diskobumba" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 1.5V5.5M5.5 9.3Q12 10.7 18.5 9.3M4.5 13Q12 14.5 19.5 13M5.5 16.7Q12 18.1 18.5 16.7M12 5.5V20.5M12 5.5C7.4 8.4 7.4 17.6 12 20.5M12 5.5C16.6 8.4 16.6 17.6 12 20.5M20.3 1.7Q20.58 3.32 22.2 3.6Q20.58 3.88 20.3 5.5Q20.02 3.88 18.4 3.6Q20.02 3.32 20.3 1.7ZM3.6 17.9Q3.88 19.12 5.1 19.4Q3.88 19.68 3.6 20.9Q3.32 19.68 2.1 19.4Q3.32 19.12 3.6 17.9Z"/></symbol></svg>
+
+<!-- ============ SĀKUMS (līgavas video, skice A): slīdoša pāra foto lente ar monogrammu; pieskāriens atver lapu ============ -->
+<div id="ievads" role="dialog" aria-modal="true" aria-labelledby="ievads-nos">
+  <div class="valoda ievads__lang" role="group" aria-label="Язык" data-aria-ru="Язык" data-aria-en="Language">
+    <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <button type="button" class="ievads__atvert" id="ievads-atvert">
+    <span class="orn-rinda orn-rinda--augsa ievads__orn" aria-hidden="true"></span>
+    <span class="etikete ievads__wed" lang="en">Wedding</span>
+    <span class="ievads__josla" aria-hidden="true">
+      <span class="ievads__lente"><img src="img/foto/ievads-1.webp" width="561" height="840" alt="" decoding="async"><img src="img/foto/ievads-2.webp" width="599" height="840" alt="" decoding="async"><img src="img/foto/ievads-3.webp" width="565" height="840" alt="" decoding="async"><img src="img/foto/ievads-4.webp" width="562" height="840" alt="" decoding="async"><img src="img/foto/ievads-5.webp" width="562" height="840" alt="" decoding="async"><img src="img/foto/ievads-6.webp" width="565" height="840" alt="" decoding="async"><img src="img/foto/ievads-1.webp" width="561" height="840" alt="" decoding="async"><img src="img/foto/ievads-2.webp" width="599" height="840" alt="" decoding="async"><img src="img/foto/ievads-3.webp" width="565" height="840" alt="" decoding="async"><img src="img/foto/ievads-4.webp" width="562" height="840" alt="" decoding="async"><img src="img/foto/ievads-5.webp" width="562" height="840" alt="" decoding="async"><img src="img/foto/ievads-6.webp" width="565" height="840" alt="" decoding="async"><img src="img/foto/ievads-1.webp" width="561" height="840" alt="" decoding="async"><img src="img/foto/ievads-2.webp" width="599" height="840" alt="" decoding="async"><img src="img/foto/ievads-3.webp" width="565" height="840" alt="" decoding="async"><img src="img/foto/ievads-4.webp" width="562" height="840" alt="" decoding="async"><img src="img/foto/ievads-5.webp" width="562" height="840" alt="" decoding="async"><img src="img/foto/ievads-6.webp" width="565" height="840" alt="" decoding="async"><img src="img/foto/ievads-1.webp" width="561" height="840" alt="" decoding="async"><img src="img/foto/ievads-2.webp" width="599" height="840" alt="" decoding="async"><img src="img/foto/ievads-3.webp" width="565" height="840" alt="" decoding="async"><img src="img/foto/ievads-4.webp" width="562" height="840" alt="" decoding="async"><img src="img/foto/ievads-5.webp" width="562" height="840" alt="" decoding="async"><img src="img/foto/ievads-6.webp" width="565" height="840" alt="" decoding="async"></span>
+      <span class="ievads__mono"><!-- edw:mono --><svg class="edw" viewBox="138 -1459 4598 1843" aria-hidden="true" focusable="false"><use href="#edw-mono"/></svg><!-- /edw --></span>
+    </span>
+    <span class="ievads__datums" id="ievads-nos"><span class="visually-hidden">Marianna &amp; Samuel, </span>27.07.2027</span>
+    <span class="etikete ievads__majiens"><span data-t lang="ru">Нажмите, чтобы открыть</span><span data-t lang="en">Tap to open</span></span>
+    <span class="orn-rinda orn-rinda--apaksa ievads__orn" aria-hidden="true"></span>
+  </button>
+</div>
+<p class="visually-hidden" id="atv-sr" aria-live="polite"></p>
+
+<!-- ============ LAPA — papīrs visā platumā; augšā lipīga galvene ar izvēlni (līgava: anketa tikai vienā vietā) ============ -->
+<div class="lapa">
+<header class="navb galva" data-nav>
+  <div class="navb__inner">
+    <a class="navb__brand galva__mono" href="#sakums"><span class="visually-hidden">Marianna &amp; Samuel</span><!-- edw:mono --><svg class="edw" viewBox="138 -1459 4598 1843" aria-hidden="true" focusable="false"><use href="#edw-mono"/></svg><!-- /edw --></a>
+    <nav class="navb__panel" data-nav-panel aria-label="Меню" data-aria-ru="Меню" data-aria-en="Menu">
+      <a class="navb__link" href="#stasts"><span data-t lang="ru">История</span><span data-t lang="en">Our story</span></a>
+      <a class="navb__link" href="#programma"><span data-t lang="ru">Программа</span><span data-t lang="en">The day</span></a>
+      <a class="navb__link" href="#karte"><span data-t lang="ru">Как добраться</span><span data-t lang="en">Getting there</span></a>
+      <a class="navb__link" href="#dress"><span data-t lang="ru">Дресс-код</span><span data-t lang="en">Dress code</span></a>
+      <a class="navb__link" href="#ziedi"><span data-t lang="ru">Цветы</span><span data-t lang="en">Flowers</span></a>
+      <a class="navb__link" href="#rsvp"><span data-t lang="ru">Анкета</span><span data-t lang="en">RSVP</span></a>
+    </nav>
+    <div class="valoda galva__lang" role="group" aria-label="Язык" data-aria-ru="Язык" data-aria-en="Language">
+      <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="navb__toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="saturs">
+
+  <!-- ============ HERO — vārdi Edwardian kontūrās starp reljefa ornamentiem, datums NSD šaurajā ar iespiestu „July” (v13, skice 1) ============ -->
+  <section class="sakums" id="sakums" aria-labelledby="vardi">
+    <div class="orn-rinda orn-rinda--augsa sakums__orn" aria-hidden="true"></div>
+    <p class="etikete sakums__wed" lang="en">Wedding</p>
+    <h1 class="vardi" id="vardi" tabindex="-1"><span class="visually-hidden">Marianna &amp; Samuel</span><span class="vardi__2r"><!-- edw:vardi-2r --><svg class="edw" viewBox="138 -1459 7675 3023" aria-hidden="true" focusable="false"><use href="#edw-marianna"/><use href="#edw-amp" x="2070" y="920"/><use href="#edw-samuel" x="2650" y="1180"/></svg><!-- /edw --></span><span class="vardi__1r"><!-- edw:vardi-1r --><svg class="edw" viewBox="138 -1459 12138 1843" aria-hidden="true" focusable="false"><use href="#edw-marianna"/><use href="#edw-amp" x="6816" y="-260"/><use href="#edw-samuel" x="7113"/></svg><!-- /edw --></span></h1>
+    <div class="orn-rinda orn-rinda--apaksa sakums__orn sakums__orn--zem" aria-hidden="true"></div>
+    <p class="sakums__aicin"><span data-t lang="ru"><span class="rinda">Приглашаем вас</span> <span class="rinda">на&nbsp;нашу свадьбу,</span> <span class="rinda">которая состоится</span></span><span data-t lang="en"><span class="rinda">We invite you</span> <span class="rinda">to our wedding,</span> <span class="rinda">which will take place on</span></span></p>
+    <p class="datums"><img class="reljefs reljefs--jul" src="img/reljefs-july.webp" width="800" height="547" alt="" decoding="async"><time datetime="2027-07-27"><span class="visually-hidden"><span data-t lang="ru">27 июля 2027 года</span><span data-t lang="en">27 July 2027</span></span><span class="datums__d" aria-hidden="true">27</span><span class="datums__m" aria-hidden="true">07</span><span class="datums__g" aria-hidden="true">2027</span></time></p>
+    <div class="vieta">
+      <img class="vieta__zim" src="img/rumene.webp" width="738" height="365" alt="Рисунок поместья Румене" data-alt-ru="Рисунок поместья Румене" data-alt-en="Drawing of Rūmene Manor" loading="lazy" decoding="async">
+      <p class="etikete vieta__l"><span data-t lang="ru">Место</span><span data-t lang="en">Venue</span></p>
+      <p class="vieta__nos"><a href="https://www.google.com/maps/search/?api=1&amp;query=R%C5%ABmenes+mui%C5%BEa" target="_blank" rel="noopener"><span data-t lang="ru">Поместье Румене</span><span data-t lang="en">Ru&#x304;mene Manor</span></a></p>
+      <p class="vieta__adr"><span data-t lang="ru">Румене, Кандавская волость, Тукумский край, <span class="nelauzt">LV-3120</span>, Латвия</span><span data-t lang="en">Rūmene, Kandava Parish, Tukums Municipality, <span class="nelauzt">LV-3120</span>, Latvia</span></p>
+    </div>
+    <figure class="paris paris--a reveal">
+      <img class="paris__liela" src="img/foto/paris-a.webp" width="1000" height="1500" alt="Марианна склоняется к&nbsp;Самуэлю у&nbsp;столика возле изразцовой печи" data-alt-ru="Марианна склоняется к&nbsp;Самуэлю у&nbsp;столика возле изразцовой печи" data-alt-en="Marianna leaning towards Samuel at a small table by the tiled stove" loading="lazy" decoding="async">
+      <img class="paris__maza" src="img/foto/paris-a-maza.webp" width="600" height="750" alt="Марианна и&nbsp;Самуэль касаются носами" data-alt-ru="Марианна и&nbsp;Самуэль касаются носами" data-alt-en="Marianna and Samuel touching noses" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <!-- ============ MŪSU STĀSTS (v7 teksti un foto; v8 — vienkārša lente ar ritināšanu, bez piespraušanas) ============ -->
+  <section class="sadala stasts" id="stasts" aria-labelledby="stasts-h">
+    <h2 class="reveal" id="stasts-h"><span data-t lang="ru">Наша история</span><span data-t lang="en">Our story</span></h2>
+    <ul class="lente reveal" tabindex="0" aria-label="Наша история в&nbsp;фотографиях" data-aria-ru="Наша история в&nbsp;фотографиях" data-aria-en="Our story in photos">
+      <li class="lente__kadrs"><img src="img/foto/stasts-1.webp" width="808" height="1200" alt="Марианна на&nbsp;крыше Старой Риги, чёрно-белое фото" data-alt-ru="Марианна на&nbsp;крыше Старой Риги, чёрно-белое фото" data-alt-en="Marianna on a rooftop in Old Riga, black and white" loading="lazy" decoding="async"><p class="lente__paraksts"><span data-t lang="ru">Марианна на&nbsp;крыше</span><span data-t lang="en">Marianna on the roof</span></p></li>
+      <li class="lente__kadrs"><img src="img/foto/stasts-2.webp" width="808" height="1200" alt="Марианна лежит на&nbsp;крыше и&nbsp;смотрит на&nbsp;дома старого города" data-alt-ru="Марианна лежит на&nbsp;крыше и&nbsp;смотрит на&nbsp;дома старого города" data-alt-en="Marianna lying on a roof, looking at the old-town houses" loading="lazy" decoding="async"><p class="lente__paraksts"><span data-t lang="ru">Старый город</span><span data-t lang="en">The old town</span></p></li>
+      <li class="lente__kadrs"><img src="img/foto/stasts-3.webp" width="809" height="1200" alt="Марианна обнимает Самуэля" data-alt-ru="Марианна обнимает Самуэля" data-alt-en="Marianna hugging Samuel" loading="lazy" decoding="async"><p class="lente__paraksts"><span data-t lang="ru">Рига, крыши, мы</span><span data-t lang="en">Riga, rooftops, us</span></p></li>
+      <li class="lente__kadrs"><img src="img/foto/stasts-4.webp" width="803" height="1200" alt="Самуэль босиком на&nbsp;крыше у&nbsp;железной лестницы, шпиль церкви Петра" data-alt-ru="Самуэль босиком на&nbsp;крыше у&nbsp;железной лестницы, шпиль церкви Петра" data-alt-en="Samuel barefoot on a roof by an iron stair, St Peter's spire" loading="lazy" decoding="async"><p class="lente__paraksts"><span data-t lang="ru">Самуэль у&nbsp;лестницы</span><span data-t lang="en">Samuel by the stairs</span></p></li>
+      <li class="lente__kadrs"><img src="img/foto/stasts-5.webp" width="803" height="1200" alt="Марианна и&nbsp;Самуэль сидят на&nbsp;крыше, вдали шпиль церкви Петра, чёрно-белое фото" data-alt-ru="Марианна и&nbsp;Самуэль сидят на&nbsp;крыше, вдали шпиль церкви Петра, чёрно-белое фото" data-alt-en="Marianna and Samuel sitting on a roof, St Peter's spire in the distance, black and white" loading="lazy" decoding="async"><p class="lente__paraksts"><span data-t lang="ru">Вдвоём</span><span data-t lang="en">The two of us</span></p></li>
+    </ul>
+    <h3 class="stasts__h3 reveal"><span data-t lang="ru">Как мы&nbsp;познакомились</span><span data-t lang="en">How we met</span></h3>
+    <p class="teksts reveal"><span class="vietturis"><span data-t lang="ru">[Здесь будет ваша история: как вы&nbsp;познакомились.]</span><span data-t lang="en">[Your story goes here: how you met.]</span></span></p>
+    <h3 class="stasts__h3 reveal"><span data-t lang="ru">Предложение</span><span data-t lang="en">The proposal</span></h3>
+    <p class="teksts reveal"><span class="vietturis"><span data-t lang="ru">[Здесь будет история предложения.]</span><span data-t lang="en">[The story of the proposal goes here.]</span></span></p>
+    <p class="garais__ievads stasts__riga reveal"><span data-t lang="ru">Эти фотографии сняты на&nbsp;крышах Старой Риги, в&nbsp;городе, где мы&nbsp;живём и&nbsp;откуда приглашаем вас в&nbsp;Румене.</span><span data-t lang="en">These photos were taken on the rooftops of Old Riga, the city we live in and from which we invite you to Rūmene.</span></p>
+  </section>
+
+  <!-- ============ FOTO JOSLA (v14, Marianna 09.12) — liels krāsains kadrs, mazs melnbalts pāri tā apakšmalai, datums zem tiem ============ -->
+  <figure class="paris paris--b reveal">
+    <img class="paris__liela" src="img/foto/paris-b.webp" width="1000" height="1500" alt="Самуэль целует Марианну в&nbsp;щёку на&nbsp;лестнице" data-alt-ru="Самуэль целует Марианну в&nbsp;щёку на&nbsp;лестнице" data-alt-en="Samuel kissing Marianna's cheek on the stairs" loading="lazy" decoding="async">
+    <img class="paris__maza" src="img/foto/paris-b-maza.webp" width="600" height="750" alt="Марианна и&nbsp;Самуэль на&nbsp;крыше старого города, позади колокольня" data-alt-ru="Марианна и&nbsp;Самуэль на&nbsp;крыше старого города, позади колокольня" data-alt-en="Marianna and Samuel on a rooftop in the old town, a bell tower behind them" loading="lazy" decoding="async">
+    <figcaption class="paris__datums" aria-hidden="true">27.07.2027</figcaption>
+  </figure>
+
+  <!-- ============ ATSKAITE + PROGRAMMA — datorā blakus (skice dators-vidus) ============ -->
+  <div class="sadalas-blakus">
+  <!-- ============ LAIKA ATSKAITE ============ -->
+  <section class="sadala atskaites" id="atskaite" aria-labelledby="atskaite-h">
+    <p class="etikete atskaites__save reveal" lang="en">Save the date</p>
+    <h2 class="atskaites__h reveal" id="atskaite-h"><span data-t lang="ru">До&nbsp;встречи осталось</span><span data-t lang="en">Until we meet</span></h2>
+    <div class="atskaite reveal" data-reveal-delay="80" data-atskaite data-merkis="2027-07-27T16:30:00+03:00" data-beigas="2027-07-28T00:00:00+03:00" aria-hidden="true">
+      <div class="atskaite__vieniba"><span class="atskaite__num" data-num="d">272</span><span class="atskaite__lab" data-lab="d">дня</span></div>
+      <div class="atskaite__vieniba"><span class="atskaite__num" data-num="h">00</span><span class="atskaite__lab" data-lab="h">часов</span></div>
+      <div class="atskaite__vieniba"><span class="atskaite__num" data-num="m">00</span><span class="atskaite__lab" data-lab="m">минут</span></div>
+      <div class="atskaite__vieniba"><span class="atskaite__num" data-num="s">00</span><span class="atskaite__lab" data-lab="s">секунд</span></div>
+      <p class="atskaite__pec" hidden data-pec></p>
+    </div>
+    <p class="visually-hidden" data-atskaite-sr></p>
+    <p class="atskaites__sub reveal" data-reveal-delay="140"><span data-t lang="ru">Вторник. Церемония в&nbsp;16:30, поместье Румене, Латвия</span><span data-t lang="en">Tuesday. Ceremony at 16:30, Rūmene Manor, Latvia</span></p>
+    <div class="kal reveal" data-reveal-delay="160" aria-hidden="true">
+      <p class="kal__men"><span data-t lang="ru">Июль 2027</span><span data-t lang="en">July 2027</span></p>
+      <div class="kal__grid">
+        <span class="kal__d"><span data-t lang="ru">П</span><span data-t lang="en">M</span></span><span class="kal__d"><span data-t lang="ru">В</span><span data-t lang="en">T</span></span><span class="kal__d"><span data-t lang="ru">С</span><span data-t lang="en">W</span></span><span class="kal__d"><span data-t lang="ru">Ч</span><span data-t lang="en">T</span></span><span class="kal__d"><span data-t lang="ru">П</span><span data-t lang="en">F</span></span><span class="kal__d"><span data-t lang="ru">С</span><span data-t lang="en">S</span></span><span class="kal__d"><span data-t lang="ru">В</span><span data-t lang="en">S</span></span>
+        <span></span><span></span><span></span>
+        <span>1</span><span>2</span><span>3</span><span>4</span>
+        <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+        <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+        <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+        <span>26</span><span class="kal__diena">27<svg class="kal__aplis" viewBox="0 0 44 44"><ellipse pathLength="100" cx="22" cy="22" rx="19" ry="17" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-8 22 22)"/></svg></span><span>28</span><span>29</span><span>30</span><span>31</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAMMA ============ -->
+  <section class="sadala programma" id="programma" aria-labelledby="programma-h">
+    <figure class="arka reveal"><img class="arka__foto" src="img/foto/arka.webp" width="720" height="960" alt="Самуэль и&nbsp;Марианна у&nbsp;старинной изразцовой печи" data-alt-ru="Самуэль и&nbsp;Марианна у&nbsp;старинной изразцовой печи" data-alt-en="Samuel and Marianna by an old tiled stove" loading="lazy" decoding="async"></figure>
+    <h2 class="reveal" id="programma-h"><span data-t lang="ru">Программа дня</span><span data-t lang="en">The day</span></h2>
+    <p class="programma__lead reveal"><span data-t lang="ru">Один день в&nbsp;Румене: церемония, ужин и&nbsp;танцы до&nbsp;рассвета.</span><span data-t lang="en">One day at Rūmene: the ceremony, dinner and dancing until dawn.</span></p>
+    <ol class="pieturas reveal" data-reveal-delay="80">
+      <li class="pietura"><span class="pietura__ik" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ik-atslega"/></svg></span><span class="pietura__laiks">14:30–15:30</span><span class="pietura__nos"><span data-t lang="ru">Сборы и&nbsp;заселение в&nbsp;номера*</span><span data-t lang="en">Getting ready and room check-in*</span></span></li>
+      <li class="pietura"><span class="pietura__ik" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ik-glazes"/></svg></span><span class="pietura__laiks">15:00–16:00</span><span class="pietura__nos"><span data-t lang="ru">Фуршет на&nbsp;террасе поместья</span><span data-t lang="en">Drinks and canapés on the manor terrace</span></span></li>
+      <li class="pietura"><span class="pietura__ik" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ik-gredzeni"/></svg></span><span class="pietura__laiks">16:30</span><span class="pietura__nos"><span data-t lang="ru">Церемония</span><span data-t lang="en">Ceremony</span></span></li>
+      <li class="pietura"><span class="pietura__ik" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ik-pudele"/></svg></span><span class="pietura__laiks">17:00</span><span class="pietura__nos"><span data-t lang="ru">Продолжение фуршета в&nbsp;компании молодожёнов</span><span data-t lang="en">Drinks continue with the newlyweds</span></span><span class="pietura__piez"><span data-t lang="ru">Все подарки и&nbsp;поздравления просим вручать в&nbsp;течение вечерней части</span><span data-t lang="en">Please give all gifts and wishes during the evening</span></span></li>
+      <li class="pietura"><span class="pietura__ik" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ik-skivis"/></svg></span><span class="pietura__laiks">18:00</span><span class="pietura__nos"><span data-t lang="ru">Ужин в&nbsp;большом зале</span><span data-t lang="en">Dinner in the great hall</span></span></li>
+      <li class="pietura"><span class="pietura__ik" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ik-torte"/></svg></span><span class="pietura__laiks">22:30</span><span class="pietura__nos"><span data-t lang="ru">Свадебный торт</span><span data-t lang="en">Wedding cake</span></span></li>
+      <li class="pietura"><span class="pietura__ik" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ik-dzirksteles"/></svg></span><span class="pietura__laiks">23:00</span><span class="pietura__nos"><span data-t lang="ru">Завершение официальной части</span><span data-t lang="en">End of the official part</span></span></li>
+      <li class="pietura"><span class="pietura__ik" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ik-diskobumba"/></svg></span><span class="pietura__laiks">…</span><span class="pietura__nos"><span data-t lang="ru">Танцы до&nbsp;рассвета</span><span data-t lang="en">Dancing until dawn</span></span></li>
+    </ol>
+    <p class="programma__piezime reveal"><span data-t lang="ru">* Для гостей, которые остаются на&nbsp;ночь в&nbsp;поместье: отметьте в&nbsp;анкете, сколько человек из&nbsp;вас остаётся.</span><span data-t lang="en">* For guests staying the night at the manor: tell us in the reply form how many of you are staying.</span></p>
+  </section>
+  </div>
+
+  <!-- ============ KĀ NOKĻŪT — vieta | transfēra kartīte ============ -->
+  <section class="sadala karte" id="karte" aria-labelledby="karte-h">
+    <h2 class="reveal" id="karte-h"><span data-t lang="ru">Как добраться</span><span data-t lang="en">Getting there</span></h2>
+    <div class="divi">
+      <div class="karte__vieta-bloks">
+        <p class="karte__vieta reveal"><span data-t lang="ru">Поместье Румене</span><span data-t lang="en">Ru&#x304;mene Manor</span></p>
+        <p class="karte__adrese reveal"><span data-t lang="ru">Румене, Кандавская волость, Тукумский край, <span class="nelauzt">LV-3120</span>, Латвия</span><span data-t lang="en">Rūmene, Kandava Parish, Tukums Municipality, <span class="nelauzt">LV-3120</span>, Latvia</span></p>
+        <p class="karte__auto reveal" data-reveal-delay="60"><span data-t lang="ru">На&nbsp;машине из&nbsp;Риги около полутора часов по&nbsp;трассе на&nbsp;Кандаву. Парковка у&nbsp;поместья.</span><span data-t lang="en">About an hour and a half by car from Riga on the Kandava road. Parking at the manor.</span></p>
+        <p class="reveal" data-reveal-delay="80"><a class="poga" href="https://www.google.com/maps/search/?api=1&amp;query=R%C5%ABmenes+mui%C5%BEa" target="_blank" rel="noopener"><span data-t lang="ru">Открыть в&nbsp;картах</span><span data-t lang="en">Open in maps</span></a></p>
+      </div>
+      <div class="kartite karte__transfers reveal" data-reveal-delay="80">
+        <h3 class="kartite__h"><span data-t lang="ru">Трансфер для гостей</span><span data-t lang="en">Guest transfer</span></h3>
+        <p class="kartite__teksts"><span data-t lang="ru">Из&nbsp;Риги: отправление в <span class="vietturis">[13:30]</span> от <span class="vietturis">[место]</span>. Обратно после праздника. Отметьте в&nbsp;анкете, если нужен.</span><span data-t lang="en">From Riga: leaves at <span class="vietturis">[13:30]</span> from <span class="vietturis">[place]</span>. Back after the party. Let us know in the reply form if you need it.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DRESS CODE ============ -->
+  <section class="sadala dress" id="dress" aria-labelledby="dress-h">
+    <div class="dress__galva">
+      <img class="reljefs reljefs--dress" src="img/reljefs-dress-code.webp" width="1400" height="324" alt="" loading="lazy" decoding="async">
+      <h2 class="reveal" id="dress-h"><span data-t lang="ru">Дресс-код</span><span data-t lang="en">Dress code</span></h2>
+    </div>
+    <p class="dress__stils reveal" data-reveal-delay="60"><span data-t lang="ru">Вечерний</span><span data-t lang="en">Evening</span></p>
+
+    <div class="dress__divi">
+    <div class="dress__info">
+    <div class="dress__lipigs">
+    <h3 class="etikete dress__kam reveal"><span data-t lang="ru">Дамы</span><span data-t lang="en">Ladies</span></h3>
+    <p class="dress__teksts reveal" data-reveal-delay="60"><span data-t lang="ru">Будем рады видеть вас в&nbsp;длинных платьях нежных и&nbsp;глубоких оттенков: розовых, ягодных, сливовых, оливковых, персиковых и&nbsp;сливочно-жёлтых.</span><span data-t lang="en">We'd love to see you in long dresses in soft and deep shades: pinks, berries, plum, olive, peach and butter yellow.</span></p>
+    <ul class="toni reveal" data-reveal-delay="120" aria-hidden="true">
+      <li class="tonis tonis--1"></li><li class="tonis tonis--2"></li><li class="tonis tonis--3"></li><li class="tonis tonis--4"></li><li class="tonis tonis--5"></li><li class="tonis tonis--6"></li>
+    </ul>
+
+    <h3 class="etikete dress__kam reveal"><span data-t lang="ru">Джентльмены</span><span data-t lang="en">Gentlemen</span></h3>
+    <figure class="kungi reveal"><img src="img/dress/kungi.webp" width="1000" height="747" alt="Чёрный смокинг, белая рубашка с&nbsp;галстуком-бабочкой и&nbsp;чёрные туфли" data-alt-ru="Чёрный смокинг, белая рубашка с&nbsp;галстуком-бабочкой и&nbsp;чёрные туфли" data-alt-en="A black tuxedo, a white shirt with a bow tie and black shoes" loading="lazy" decoding="async"></figure>
+    <p class="dress__teksts reveal" data-reveal-delay="60"><span data-t lang="ru">Чёрный классический костюм или смокинг, галстук-бабочка приветствуется.</span><span data-t lang="en">A classic black suit or tuxedo; a bow tie is welcome.</span></p>
+
+    <p class="dress__piezime reveal"><span data-t lang="ru">Июль в&nbsp;Латвии тёплый днём и&nbsp;прохладный вечером, часть праздника пройдёт на&nbsp;открытом воздухе.</span><span data-t lang="en">July in Latvia is warm by day and cool by evening, and part of the celebration is outdoors.</span></p>
+    </div>
+    </div>
+    <div class="nenado reveal">
+      <h3 class="nenado__h"><span data-t lang="ru">Не&nbsp;надо</span><span data-t lang="en">What not to wear</span></h3>
+      <p class="nenado__teksts"><span data-t lang="ru">Просим воздержаться от&nbsp;белых, ярких и&nbsp;неоновых оттенков, особенно с&nbsp;надписями и&nbsp;ярко выраженными узорами.</span><span data-t lang="en">Please avoid white, loud and neon colours, especially with lettering or bold patterns.</span></p>
+      <figure class="nenado__foto">
+        <img src="img/dress/ne-nado.webp" width="666" height="712" alt="Не&nbsp;подходит: платья с&nbsp;крупным принтом и&nbsp;яркими узорами" data-alt-ru="Не&nbsp;подходит: платья с&nbsp;крупным принтом и&nbsp;яркими узорами" data-alt-en="Not suitable: dresses with large prints and bold patterns" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="dress__ins-bloks">
+    <p class="dress__ins reveal" role="heading" aria-level="3"><span data-t lang="ru">Немного вдохновения</span><span data-t lang="en">A little inspiration</span></p>
+    <ul class="kolaza reveal" aria-label="Примеры образов" data-aria-ru="Примеры образов" data-aria-en="Outfit examples">
+      <li class="kolaza__i kolaza__i--1"><a data-lightbox href="img/dress/dress-03.webp"><img src="img/dress/dress-03.webp" width="675" height="900" alt="Нежно-розовое платье с&nbsp;драпировкой" data-alt-ru="Нежно-розовое платье с&nbsp;драпировкой" data-alt-en="Blush pink draped dress" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--2 kolaza__i--pol"><a data-lightbox href="img/dress/dress-04.webp"><img src="img/dress/dress-04.webp" width="702" height="877" alt="Мужчины в&nbsp;чёрных смокингах" data-alt-ru="Мужчины в&nbsp;чёрных смокингах" data-alt-en="Men in black tuxedos" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--3"><a data-lightbox href="img/dress/dress-07.webp"><img src="img/dress/dress-07.webp" width="719" height="900" alt="Гости в&nbsp;пастельных платьях и&nbsp;смокингах в&nbsp;саду" data-alt-ru="Гости в&nbsp;пастельных платьях и&nbsp;смокингах в&nbsp;саду" data-alt-en="Guests in pastel dresses and tuxedos in a garden" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--4"><a data-lightbox href="img/dress/dress-10.webp"><img src="img/dress/dress-10.webp" width="679" height="900" alt="Платье цвета сливы" data-alt-ru="Платье цвета сливы" data-alt-en="Plum dress" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--5"><a data-lightbox href="img/dress/dress-08.webp"><img src="img/dress/dress-08.webp" width="508" height="900" alt="Пудровое плиссированное платье" data-alt-ru="Пудровое плиссированное платье" data-alt-en="Powder pink pleated dress" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--6"><a data-lightbox href="img/dress/dress-12.webp"><img src="img/dress/dress-12.webp" width="471" height="697" alt="Палитра платьев: розовый, персиковый, жёлтый, зелёный" data-alt-ru="Палитра платьев: розовый, персиковый, жёлтый, зелёный" data-alt-en="Dress palette: pink, peach, yellow and green" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--7 kolaza__i--pol"><a data-lightbox href="img/dress/dress-09.webp"><img src="img/dress/dress-09.webp" width="602" height="900" alt="Мужчины в&nbsp;смокингах с&nbsp;бабочками" data-alt-ru="Мужчины в&nbsp;смокингах с&nbsp;бабочками" data-alt-en="Men in tuxedos and bow ties" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--8"><a data-lightbox href="img/dress/dress-05.webp"><img src="img/dress/dress-05.webp" width="511" height="900" alt="Оливковое платье на&nbsp;одно плечо" data-alt-ru="Оливковое платье на&nbsp;одно плечо" data-alt-en="Olive one-shoulder dress" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--9"><a data-lightbox href="img/dress/dress-14.webp"><img src="img/dress/dress-14.webp" width="602" height="900" alt="Гости в&nbsp;сиреневых и&nbsp;розовых платьях" data-alt-ru="Гости в&nbsp;сиреневых и&nbsp;розовых платьях" data-alt-en="Guests in lilac and pink dresses" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--10"><a data-lightbox href="img/dress/dress-01.webp"><img src="img/dress/dress-01.webp" width="380" height="900" alt="Длинное розовое платье с&nbsp;бахромой" data-alt-ru="Длинное розовое платье с&nbsp;бахромой" data-alt-en="Long pink fringed dress" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--11"><a data-lightbox href="img/dress/dress-13.webp"><img src="img/dress/dress-13.webp" width="771" height="900" alt="Подружки невесты в&nbsp;розовом, мужчины в&nbsp;смокингах" data-alt-ru="Подружки невесты в&nbsp;розовом, мужчины в&nbsp;смокингах" data-alt-en="Bridesmaids in pink, men in tuxedos" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--12 kolaza__i--pol"><a data-lightbox href="img/dress/dress-06.webp"><img src="img/dress/dress-06.webp" width="722" height="900" alt="Платье цвета фуксии с&nbsp;воланами" data-alt-ru="Платье цвета фуксии с&nbsp;воланами" data-alt-en="Fuchsia tiered dress" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--13"><a data-lightbox href="img/dress/dress-02.webp"><img src="img/dress/dress-02.webp" width="653" height="900" alt="Пара: смокинг и&nbsp;оливковое платье с&nbsp;пайетками" data-alt-ru="Пара: смокинг и&nbsp;оливковое платье с&nbsp;пайетками" data-alt-en="A couple: tuxedo and olive sequinned dress" loading="lazy" decoding="async"></a></li>
+      <li class="kolaza__i kolaza__i--14"><a data-lightbox href="img/dress/dress-11.webp"><img src="img/dress/dress-11.webp" width="603" height="900" alt="Гости в&nbsp;розовых, жёлтых и&nbsp;зелёных платьях" data-alt-ru="Гости в&nbsp;розовых, жёлтых и&nbsp;зелёных платьях" data-alt-en="Guests in pink, yellow and green dresses" loading="lazy" decoding="async"></a></li>
+    </ul>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ DĀVANAS + NAKŠŅOŠANA — divi bloki, svarīgais izcelts ============ -->
+  <section class="sadala davanas" id="davanas" aria-labelledby="davanas-h">
+    <div class="divi">
+      <div class="davanas__bloks">
+        <h2 class="reveal" id="davanas-h"><span data-t lang="ru">Подарки</span><span data-t lang="en">Gifts</span></h2>
+        <p class="izcelts reveal" data-reveal-delay="60"><span data-t lang="ru">Все подарки и&nbsp;поздравления просим вручать <strong>в&nbsp;течение вечерней части.</strong></span><span data-t lang="en">Please give all gifts and wishes <strong>during the evening part of the day.</strong></span></p>
+        <p class="teksts reveal" data-reveal-delay="80"><span data-t lang="ru">Вместо букетов у&nbsp;нас есть другая идея, о&nbsp;ней <a href="#ziedi">чуть ниже</a>.</span><span data-t lang="en">Instead of bouquets we have another idea, <a href="#ziedi">see below</a>.</span></p>
+      </div>
+      <div class="davanas__bloks">
+        <h2 class="reveal" id="nakts"><span data-t lang="ru">Где остановиться</span><span data-t lang="en">Where to stay</span></h2>
+        <p class="izcelts reveal" data-reveal-delay="60"><span data-t lang="ru">В&nbsp;поместье есть номера для гостей, которые остаются на&nbsp;ночь. Заселение <strong>с&nbsp;14:30 до&nbsp;15:30.</strong></span><span data-t lang="en">The manor has rooms for guests staying the night. Check-in is <strong>from 14:30 to 15:30.</strong></span></p>
+        <p class="teksts reveal" data-reveal-delay="80"><span data-t lang="ru">Отметьте в&nbsp;анкете, сколько человек из&nbsp;вас остаётся на&nbsp;ночь.</span><span data-t lang="en">Tell us in the reply form how many of you are staying the night.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ZIEDU ABONEMENTS (Katrīnas teksts; v13: tumšā plāksne, teksts sadalīts; 04.12 Marts: vāzes foto nav — tie paši ziedi caurspīdīgā pušķī augšā no labās malas, krūmrožu pušķītis apakšā no kreisās, kā v12 izgriezumi) ============ -->
+  <section class="sadala garais ziedi" id="ziedi" aria-labelledby="ziedi-h">
+    <img class="ziedi__pusks" src="img/ziedi/pusks.webp" width="900" height="718" alt="" loading="lazy" decoding="async">
+    <p class="etikete ziedi__etikete reveal"><span data-t lang="ru">Цветочная подписка</span><span data-t lang="en">Flower subscription</span></p>
+    <h2 class="reveal" id="ziedi-h"><span data-t lang="ru">Цветы, которые будут продлевать воспоминания о&nbsp;нашем дне</span><span data-t lang="en">Flowers that will keep the memory of our day alive</span></h2>
+    <p class="garais__ievads reveal" data-reveal-delay="60"><span data-t lang="ru">Но&nbsp;если вы&nbsp;все обрадуете нас ими в&nbsp;один день, то&nbsp;их&nbsp;будет так много, что мы&nbsp;просто не&nbsp;успеем в&nbsp;полной мере насладиться красотой каждого букета. <strong>Поэтому мы&nbsp;придумали немного другую идею!</strong></span><span data-t lang="en">But if you all delight us with them on the same day, there will be so many that we simply won't be able to enjoy the beauty of each bouquet. <strong>So we came up with a slightly different idea!</strong></span></p>
+    <div class="kartite ziedi__kartite reveal">
+      <h3 class="kartite__h"><span data-t lang="ru">Наша идея</span><span data-t lang="en">Our idea</span></h3>
+      <p class="kartite__teksts kartite__teksts--liels"><span data-t lang="ru">Вместо отдельных букетов мы&nbsp;предлагаем вам подарить нам <strong>цветочную подписку</strong> — это возможность получать свежие цветы регулярно на&nbsp;протяжении многих месяцев после свадьбы.</span><span data-t lang="en">Instead of separate bouquets, we invite you to give us <strong>a flower subscription</strong>: a way for us to receive fresh flowers regularly for many months after the wedding.</span></p>
+    </div>
+    <p class="teksts reveal"><span data-t lang="ru">Представьте, как приятно будет возвращаться домой, ставить на&nbsp;стол новый букет и&nbsp;снова мысленно возвращаться в&nbsp;наш особенный день.</span><span data-t lang="en">Imagine how lovely it will be to come home, put a new bouquet on the table and return in our thoughts to our special day.</span></p>
+    <p class="teksts reveal"><span data-t lang="ru">Так свадебное настроение останется с&nbsp;нами гораздо дольше, а&nbsp;<strong>каждый новый букет станет ещё одним тёплым воспоминанием</strong> о&nbsp;нашем празднике и&nbsp;людях, которые разделили его с&nbsp;нами.</span><span data-t lang="en">That way the wedding mood will stay with us much longer, and <strong>every new bouquet will become one more warm memory</strong> of our celebration and of the people who shared it with us.</span></p>
+    <p class="teksts reveal"><span data-t lang="ru">Если вам близка эта идея, ниже вы&nbsp;найдёте <strong>информацию о&nbsp;цветочной подписке</strong> и&nbsp;сможете стать частью нашей маленькой традиции.</span><span data-t lang="en">If the idea speaks to you, below you'll find <strong>the details of the flower subscription</strong> and can become part of our small tradition.</span></p>
+    <p class="garais__vieta reveal"><span class="vietturis"><span data-t lang="ru">[Цветочная подписка: сервис и&nbsp;ссылка]</span><span data-t lang="en">[Flower subscription: service and link]</span></span></p>
+    <img class="ziedi__puskitis" src="img/ziedi/puskitis.webp" width="760" height="770" alt="" loading="lazy" decoding="async">
+  </section>
+
+  <!-- ============ PĀRSTEIGUMS (Katrīnas teksts + organizatores kontakts) ============ -->
+  <section class="sadala garais parsteigums" id="parsteigums" aria-labelledby="parsteigums-h">
+    <h2 class="reveal" id="parsteigums-h"><span data-t lang="ru">Хотите подготовить для нас сюрприз?</span><span data-t lang="en">Would you like to prepare a surprise for us?</span></h2>
+    <p class="garais__ievads reveal" data-reveal-delay="60"><span data-t lang="ru">Мы&nbsp;обожаем приятные неожиданности и&nbsp;будем рады, если вы&nbsp;захотите сделать наш день ещё более особенным!</span><span data-t lang="en">We adore lovely surprises and will be glad if you want to make our day even more special!</span></p>
+    <p class="teksts reveal" data-reveal-delay="80"><span data-t lang="ru">Это может быть <strong>трогательное поздравление, творческий номер</strong> или любая другая идея, которая подарит нам эмоции и&nbsp;останется в&nbsp;памяти надолго.</span><span data-t lang="en">It could be <strong>a touching speech, a creative performance</strong> or any other idea that will move us and stay in our memory for a long time.</span></p>
+    <div class="kartite parsteigums__kartite reveal">
+      <h3 class="kartite__h"><span data-t lang="ru">Единственная просьба</span><span data-t lang="en">Our only request</span></h3>
+      <p class="kartite__teksts kartite__teksts--liels"><span data-t lang="ru">Заранее согласовать сюрприз с&nbsp;нашим организатором.</span><span data-t lang="en">Agree on the surprise with our organiser in advance.</span></p>
+      <p class="kartite__teksts"><span data-t lang="ru">Так мы&nbsp;сможем деликатно включить его в&nbsp;программу дня, предусмотреть необходимое время и&nbsp;технические детали, чтобы всё прошло красиво, комфортно и&nbsp;в&nbsp;нужный момент.</span><span data-t lang="en">That way we can gently fit it into the programme of the day and plan the time and technical details, so that everything goes beautifully, comfortably and at the right moment.</span></p>
+      <p class="garais__kontakts"><span data-t lang="ru">Контакты организатора: Катрин, <a class="kontakts__tel" href="tel:+37129241177">+371&nbsp;29241177</a></span><span data-t lang="en">Organiser: Katrin, <a class="kontakts__tel" href="tel:+37129241177">+371&nbsp;29241177</a></span></p>
+    </div>
+    <p class="teksts reveal"><span data-t lang="ru">Будем благодарны, если вы&nbsp;<strong>сохраните задумку в&nbsp;секрете</strong> от&nbsp;нас — пусть в&nbsp;этот день останется место для настоящего волшебства!</span><span data-t lang="en">We'll be grateful if you <strong>keep the idea a secret</strong> from us, so that the day still has room for real magic!</span></p>
+  </section>
+
+  <!-- ============ FOTO RINDA (04.12, līgavas paraugs 10c „sampling”) — četri pāra kadri melnbaltā; aizstāj skices 6 kolāžu ============ -->
+  <div class="fotorinda reveal">
+    <img src="img/foto/rinda-1.webp" width="600" height="900" alt="Марианна и&nbsp;Самуэль целуются в&nbsp;светлой комнате" data-alt-ru="Марианна и&nbsp;Самуэль целуются в&nbsp;светлой комнате" data-alt-en="Marianna and Samuel kissing in a bright room" loading="lazy" decoding="async">
+    <img src="img/foto/rinda-2.webp" width="600" height="900" alt="Самуэль целует руку Марианны, чёрно-белое фото" data-alt-ru="Самуэль целует руку Марианны, чёрно-белое фото" data-alt-en="Samuel kissing Marianna's hand, black and white" loading="lazy" decoding="async">
+    <img src="img/foto/rinda-3.webp" width="600" height="900" alt="Самуэль обнимает Марианну у&nbsp;старинной двери, чёрно-белое фото" data-alt-ru="Самуэль обнимает Марианну у&nbsp;старинной двери, чёрно-белое фото" data-alt-en="Samuel holding Marianna by an old door, black and white" loading="lazy" decoding="async">
+    <img src="img/foto/rinda-4.webp" width="600" height="900" alt="Марианна и&nbsp;Самуэль на&nbsp;диване, чёрно-белое фото" data-alt-ru="Марианна и&nbsp;Самуэль на&nbsp;диване, чёрно-белое фото" data-alt-en="Marianna and Samuel on a sofa, black and white" loading="lazy" decoding="async">
+  </div>
+
+  <!-- ============ ANKETA (forma-wa-mailto kopija, tikai mailto, demo); virsraksts uz tumša pāra kadra visā platumā (04.12, paraugs 10c „ready to plan”) ============ -->
+  <section class="sadala rsvp" id="rsvp" aria-labelledby="rsvp-h">
+    <div class="rsvp__josla">
+      <picture>
+        <source media="(min-width: 48em)" srcset="img/foto/rsvp-josla.webp" width="1600" height="667">
+        <img class="rsvp__foto" src="img/foto/rsvp-josla-m.webp" width="900" height="1125" alt="Марианна и&nbsp;Самуэль танцуют у&nbsp;изразцовой печи" data-alt-ru="Марианна и&nbsp;Самуэль танцуют у&nbsp;изразцовой печи" data-alt-en="Marianna and Samuel dancing by the tiled stove" loading="lazy" decoding="async">
+      </picture>
+      <div class="rsvp__virs">
+        <h2 class="reveal" id="rsvp-h"><span data-t lang="ru">Будете с&nbsp;нами?</span><span data-t lang="en">Will you be there?</span></h2>
+        <p class="rsvp__lead reveal" data-reveal-delay="60"><span data-t lang="ru">Ответьте, пожалуйста, до&nbsp;<span class="vietturis">[1 июня 2027]</span>.</span><span data-t lang="en">Please reply by <span class="vietturis">[1 June 2027]</span>.</span></p>
+      </div>
+    </div>
+
+    <form class="fw reveal" data-reveal-delay="100" data-forma
+          data-epasts="Mtmmasterg@gmail.com"
+          data-temats="Ответ на&nbsp;приглашение" data-temats-ru="Ответ на&nbsp;приглашение" data-temats-en="Wedding reply"
+          data-msg-invalid="Проверьте отмеченные поля." data-msg-invalid-ru="Проверьте отмеченные поля." data-msg-invalid-en="Please check the highlighted fields."
+          data-msg-demo="Демо: ничего не&nbsp;отправляется. Так будет выглядеть ваш ответ:" data-msg-demo-ru="Демо: ничего не&nbsp;отправляется. Так будет выглядеть ваш ответ:" data-msg-demo-en="Demo: nothing is sent. This is how your reply will look:"
+          data-msg-mailto="Сейчас откроется почтовая программа с&nbsp;готовым письмом." data-msg-mailto-ru="Сейчас откроется почтовая программа с&nbsp;готовым письмом." data-msg-mailto-en="Your email app should open with the message ready."
+          data-msg-mailto-epasts=" Если этого не&nbsp;произошло, напишите нам на " data-msg-mailto-epasts-ru=" Если этого не&nbsp;произошло, напишите нам на " data-msg-mailto-epasts-en=" If it didn't, write to us at "
+          data-msg-ok="Спасибо!" data-msg-ok-ru="Спасибо!" data-msg-ok-en="Thank you!"
+          action="mailto:Mtmmasterg@gmail.com" method="post" enctype="text/plain"
+          data-demo>
+
+      <p class="fw-demo" data-forma-demo hidden><span data-t lang="ru">Демо: ничего не&nbsp;отправляется. На&nbsp;готовом сайте ответ придёт на&nbsp;почту Марианне и&nbsp;Самуэлю.</span><span data-t lang="en">Demo: nothing is sent. On the live site your reply goes straight to Marianna and Samuel.</span></p>
+
+      <p class="fw-ka fw-obligati" aria-hidden="true">* <span data-t lang="ru">обязательно</span><span data-t lang="en">required</span></p>
+      <div class="fw-lauki fw-lauki--viena">
+        <label class="fw-lauks">
+          <span class="fw-etikete"><span data-t lang="ru">Имя и&nbsp;фамилия</span><span data-t lang="en">Name and surname</span></span>
+          <input type="text" name="vards" required autocomplete="name" data-zina-lauks="Имя">
+        </label>
+        <label class="fw-lauks">
+          <span class="fw-etikete"><span data-t lang="ru">Телефон</span><span data-t lang="en">Phone</span></span>
+          <input type="tel" name="telefons" required autocomplete="tel" inputmode="tel" data-zina-lauks="Телефон">
+        </label>
+        <label class="fw-lauks">
+          <span class="fw-etikete"><span data-t lang="ru">E-mail</span><span data-t lang="en">Email</span></span>
+          <input type="email" name="epasts" required autocomplete="email" data-zina-lauks="E-mail">
+        </label>
+        <label class="fw-lauks">
+          <span class="fw-etikete"><span data-t lang="ru">Вы&nbsp;придёте?</span><span data-t lang="en">Are you coming?</span></span>
+          <select name="piedalas" required data-zina-lauks="Придёт">
+            <option value="" data-ru="—" data-en="—">—</option>
+            <option value="С радостью приду" data-ru="С&nbsp;радостью приду" data-en="Happily yes">С&nbsp;радостью приду</option>
+            <option value="К сожалению, не смогу" data-ru="К&nbsp;сожалению, не&nbsp;смогу" data-en="Sadly no">К&nbsp;сожалению, не&nbsp;смогу</option>
+          </select>
+        </label>
+        <label class="fw-lauks">
+          <span class="fw-etikete"><span data-t lang="ru">Сколько гостей придёт с&nbsp;вами?</span><span data-t lang="en">How many guests are coming with you?</span></span>
+          <select name="viesi" data-zina-lauks="Гостей с собой">
+            <option value="Только я" data-ru="Только я" data-en="Just me">Только я</option>
+            <option value="1" data-ru="1" data-en="1">1</option>
+            <option value="2" data-ru="2" data-en="2">2</option>
+            <option value="3" data-ru="3" data-en="3">3</option>
+            <option value="4 и больше" data-ru="4 и&nbsp;больше" data-en="4 or more">4 и&nbsp;больше</option>
+          </select>
+        </label>
+        <label class="fw-lauks">
+          <span class="fw-etikete"><span data-t lang="ru">Нужен трансфер из&nbsp;Риги?</span><span data-t lang="en">Do you need a transfer from Riga?</span></span>
+          <select name="transfers" data-zina-lauks="Трансфер">
+            <option value="" data-ru="—" data-en="—">—</option>
+            <option value="Да" data-ru="Да" data-en="Yes">Да</option>
+            <option value="Нет" data-ru="Нет" data-en="No">Нет</option>
+          </select>
+        </label>
+        <label class="fw-lauks">
+          <span class="fw-etikete"><span data-t lang="ru">Остаётесь на&nbsp;ночь в&nbsp;поместье?</span><span data-t lang="en">Staying the night at the manor?</span></span>
+          <select name="naksnosana" data-zina-lauks="Ночёвка">
+            <option value="" data-ru="—" data-en="—">—</option>
+            <option value="Нет" data-ru="Нет" data-en="No">Нет</option>
+            <option value="Да, 1 человек" data-ru="Да, 1 человек" data-en="Yes, 1 person">Да, 1 человек</option>
+            <option value="Да, 2 человека" data-ru="Да, 2 человека" data-en="Yes, 2 people">Да, 2 человека</option>
+            <option value="Да, 3 человека" data-ru="Да, 3 человека" data-en="Yes, 3 people">Да, 3 человека</option>
+            <option value="Да, 4 и больше" data-ru="Да, 4 и&nbsp;больше" data-en="Yes, 4 or more">Да, 4 и&nbsp;больше</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="fw-medus" aria-hidden="true">
+        <span><span data-t lang="ru">Сайт</span><span data-t lang="en">Website</span></span>
+        <input type="text" name="majaslapa" tabindex="-1" autocomplete="off" data-forma-medus>
+      </label>
+
+      <div class="fw-pogas">
+        <button class="fw-poga fw-poga--epasts" type="submit" data-forma-sutit="epasts"><span data-t lang="ru">Отправить ответ</span><span data-t lang="en">Send reply</span></button>
+        <span class="fw-ka"><span data-t lang="ru">Ответ придёт нам письмом.</span><span data-t lang="en">Your reply reaches us by email.</span></span>
+      </div>
+      <p class="fw-status" data-forma-status role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</main>
+
+<!-- ============ NOSLĒGUMS ============ -->
+<footer class="noslegums" id="noslegums">
+  <p class="noslegums__ar reveal"><span data-t lang="ru">С&nbsp;любовью,</span><span data-t lang="en">With love,</span></p>
+  <p class="noslegums__vardi reveal" data-reveal-delay="60"><span class="visually-hidden">Marianna &amp; Samuel</span><!-- edw:vardi-1r --><svg class="edw" viewBox="138 -1459 12138 1843" aria-hidden="true" focusable="false"><use href="#edw-marianna"/><use href="#edw-amp" x="6816" y="-260"/><use href="#edw-samuel" x="7113"/></svg><!-- /edw --></p>
+  <p class="noslegums__datums reveal" data-reveal-delay="100">27.07.2027</p>
+  <p class="noslegums__jaut reveal" data-reveal-delay="120"><a href="mailto:Mtmmasterg@gmail.com"><span data-t lang="ru">Вопросы? Напишите нам</span><span data-t lang="en">Questions? Write to us</span></a></p>
+  <div class="valoda noslegums__lang" role="group" aria-label="Язык" data-aria-ru="Язык" data-aria-en="Language">
+    <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</footer>
+</div>
+
+<!-- ============ LIGHTBOX (studijas komponente; dress code kolāža) ============ -->
+<div class="lb" data-lightbox-panel role="dialog" aria-modal="true" aria-label="Примеры образов" data-aria-ru="Примеры образов" data-aria-en="Outfit examples" hidden>
+  <button class="lb-poga lb-aizvert" type="button" data-lb-close aria-label="Закрыть" data-aria-ru="Закрыть" data-aria-en="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <button class="lb-poga lb-iepr" type="button" data-lb-prev aria-label="Предыдущее фото" data-aria-ru="Предыдущее фото" data-aria-en="Previous photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
+  <figure class="lb-kadrs">
+    <img class="lb-attels" data-lb-img src="" alt="">
+    <figcaption class="lb-josla" aria-live="polite">
+      <span class="lb-skaits" data-lb-counter></span>
+      <span class="lb-paraksts" data-lb-caption></span>
+    </figcaption>
+  </figure>
+  <button class="lb-poga lb-nak" type="button" data-lb-next aria-label="Следующее фото" data-aria-ru="Следующее фото" data-aria-en="Next photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+</div>
+
+<script>
+  /* Sākuma ekrāns ir modāls: kamēr html.gate — lapa inert (bez JS inert nav, tāpēc tas nav markupā) */
+  (function () {
+    if (!document.documentElement.classList.contains("gate")) { return; }
+    var l = document.querySelector(".lapa"); if (l) { l.inert = true; }
+  })();
+</script>
+<script src="js/valoda.js" defer></script>
+<script src="js/ievads.js" defer></script>
+<script src="js/nav-burger.js" defer></script>
+<script src="js/atskaite.js" defer></script>
+<script src="js/reveal.js" defer></script>
+<script src="js/forma.js" defer></script>
+<script src="js/lightbox.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+/* ============================================================
+   Marianna & Samuel — studijas komponenšu kopijas (kopēt, ne importēt): reveal · btn · nav-burger · forma-wa-mailto.
+   Atkāpes no veidnēm ierakstītas šeit un MASTER.md: (1) .reveal ietīts html.js — bez JS saturs redzams;
+   (2) nav-burger bez backdrop-filter (Safari pārzīmē blur virs kanvas) — cieta ivory galvene; (3) pogas taisnstūra, bez ēnas.
+   ============================================================ */
+
+/* ---------- reveal ---------- */
+/* ============================================================
+   REVEAL — scroll-parādīšanās animācija (IntersectionObserver)
+   Krāsas/laiki TIKAI caur tokeniem — skat. tokens.css
+   ============================================================ */
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  transition-delay: var(--reveal-delay, 0ms); /* iestata JS no data-reveal-delay */
+}
+
+html.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Pašpietiekams drošības tīkls — strādā pat bez reset.css globālā noteikuma */
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- btn ---------- */
+/* ============================================================
+   BTN — pogu sistēma (tikai CSS, bez JS)
+   --bg/--fg mainīgie UZ PAŠAS .btn: modifikatori pārraksta tikai
+   2-3 mainīgos, nevis cīnās par specifiskumu.
+   Pogu RINDAS grupēšanai lieto studijas primitīvu .cluster
+   (primitives.css) — šis fails to apzināti nedublē.
+   Krāsas/rādiusi/ēnas TIKAI caur tokens.css mainīgajiem.
+   ============================================================ */
+
+.btn {
+  /* Lokālie hooki — modifikatori (un vajadzības gadījumā inline
+     style="--btn-bg:...") tos pārraksta bez specifiskuma kariem */
+  --btn-bg: var(--color-accent);
+  --btn-fg: var(--color-on-accent);
+  --btn-border: transparent;
+  --btn-radius: var(--radius-pill); /* taisnstūra pogām instancē: --btn-radius: var(--radius-md) */
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 48px; /* touch target — bāzes variantam nemazini */
+  padding: 0.85em 1.6em;
+  border: 2px solid var(--btn-border);
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.btn svg { width: 1.1em; height: 1.1em; flex: none; }
+
+/* Hover-lift: TIKAI transform (kompozīcijas slānis) + box-shadow
+   (paint īpašība, ne layout) — nekad width/padding/margin, lai
+   nešūpotos apkārtējais saturs (skat. README Gotchas). */
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ---- Krāsu modifikatori ---- */
+.btn--primary {
+  --btn-bg: var(--color-accent);
+  --btn-fg: var(--color-on-accent);
+}
+.btn--primary:hover { --btn-bg: var(--color-accent-hover); }
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-ink);
+  --btn-border: var(--color-line);
+  box-shadow: none;
+}
+.btn--ghost:hover {
+  --btn-bg: var(--color-accent-soft);
+  --btn-fg: var(--color-accent-hover);
+  --btn-border: var(--color-accent);
+  box-shadow: none;
+}
+
+/* ---- Izmēru modifikatori ---- */
+.btn--sm { min-height: 40px; padding: 0.6em 1.15em; font-size: 0.9rem; gap: 0.45em; }
+.btn--lg { min-height: 56px; padding: 1.05em 2.1em; font-size: 1.05rem; }
+
+/* ---- Pilna platuma ---- */
+.btn--block { width: 100%; }
+
+/* ---- Disabled ---- */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  --btn-bg: var(--color-line);
+  --btn-fg: var(--color-ink-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.btn:disabled:hover,
+.btn[aria-disabled="true"]:hover {
+  transform: none;
+}
+
+/* Pašpietiekams drošības tīkls — strādā pat bez reset.css globālā
+   noteikuma (skat. wa-float komponenti, tas pats paterns) */
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+
+/* ---------- forma-wa-mailto ---------- */
+/* ============================================================
+   forma-wa-mailto — stili (TIKAI studijas tokeni, nekādu hex)
+   Kļūdu krāsa: ja klienta tokenos definēts --color-error, lieto
+   to; ja nav — krīt atpakaļ uz --color-ink (forma paliek lasāma).
+   ============================================================ */
+
+.fw {
+  display: grid;
+  gap: 16px;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+
+/* Sargs: [hidden] elementi nedrīkst "atdzīvoties" no display
+   noteikumiem (flex/grid/inline-flex pārspēj UA display:none). */
+.fw [hidden] { display: none !important; }
+
+/* ---- Lauki ---- */
+.fw-lauki { display: grid; gap: 14px; }
+@media (min-width: 560px) {
+  .fw-lauki { grid-template-columns: 1fr 1fr; }
+  .fw-lauks--plats { grid-column: 1 / -1; }
+}
+
+.fw-lauks { display: grid; gap: 6px; margin: 0; }
+.fw-etikete {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.fw input,
+.fw textarea {
+  font: inherit;
+  width: 100%;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  transition: border-color var(--dur) var(--ease);
+}
+.fw textarea { min-height: 96px; resize: vertical; }
+.fw input::placeholder,
+.fw textarea::placeholder { color: var(--color-ink-muted); }
+
+/* Redzams fokuss (pieejamība) */
+.fw input:focus-visible,
+.fw textarea:focus-visible,
+.fw-poga:focus-visible,
+.fw-status a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Kļūdas stāvoklis (box-shadow, nevis biezāka border — nelec layout) */
+.fw .is-invalid {
+  border-color: var(--color-error, var(--color-ink));
+  box-shadow: 0 0 0 1px var(--color-error, var(--color-ink));
+}
+
+/* ---- Pogas ---- */
+.fw-pogas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.fw-poga {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 12px 26px;
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
+}
+.fw-poga--wa { background: var(--color-wa); }
+.fw-poga--wa:hover { background: var(--color-wa-deep); box-shadow: var(--shadow-md); }
+.fw-poga--epasts { background: var(--color-accent); }
+.fw-poga--epasts:hover { background: var(--color-accent-hover); box-shadow: var(--shadow-md); }
+
+/* ---- Statuss ---- */
+.fw-status {
+  margin: 0;
+  min-height: 1.4em; /* rezervē vietu — nelec layout, kad parādās teksts */
+  color: var(--color-ink-muted);
+}
+.fw-status.is-error {
+  color: var(--color-error, var(--color-ink));
+  font-weight: 600;
+}
+.fw-status a { color: var(--color-accent); }
+
+/* Demo režīma ziņas priekšskatījums */
+.fw-prieksskats {
+  display: block;
+  white-space: pre-line;
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: var(--color-bg-alt);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+}
+
+/* ---- Demo piezīme ---- */
+.fw-demo {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-sm);
+}
+
+/* ---- Medus pods: ārpus ekrāna, NE display:none (botu viltība) ---- */
+.fw-medus {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---- Kustības respektēšana ---- */
+@media (prefers-reduced-motion: reduce) {
+  .fw input,
+  .fw textarea,
+  .fw-poga { transition: none; }
+}
+
+/* ---------- lightbox (studijas komponentes kopija; dress code kolāža) ---------- */
+/* ============================================================
+   LIGHTBOX — komponentes CSS (tikai tokenu var(--…) atsauces).
+   Pārklājums = tumšināts --color-ink; pogas krāsojas no tokeniem,
+   tāpēc jebkurā klienta paletē izskatās "savs".
+   ============================================================ */
+
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-ink);   /* pilns ink fons; caurspīdīgums tikai @supports blokā zemāk */
+}
+
+/* OBLIGĀTI: display:flex uzvar UA [hidden] noklusējumu — bez šīs
+   rindas panelis ir "aizvērts", bet joprojām redzams. */
+.lb[hidden] { display: none; }
+
+.lb-kadrs { margin: 0; text-align: center; }
+
+.lb-attels {
+  max-width: min(92vw, 1200px);
+  max-height: 80vh;      /* fallback pārlūkiem bez svh */
+  max-height: 80svh;     /* mobilajā redzamais logs ir mazāks par vh — paraksts
+                            un skaitītājs citādi var palikt zem rīkjoslas */
+  width: auto;            /* pārraksta reset img { height:auto } proporciju loģiku */
+  margin-inline: auto;    /* reset.css img{display:block} — text-align bloku necentrē (marianna-samuel 28.10) */
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Pogas — uz tumšā pārklājuma, tāpēc teksts/ikonas = --color-bg */
+.lb-poga {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--color-bg);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-bg);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.lb-poga svg { width: 22px; height: 22px; }
+.lb-poga:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+/* Uz tumšā pārklājuma akcenta outline var pazust — fokusam gaišais tonis */
+.lb-poga:focus-visible { outline-color: var(--color-bg); }
+
+.lb-aizvert { top: 20px; right: 20px; }
+.lb-iepr { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-nak  { right: 16px; top: 50%; transform: translateY(-50%); }
+
+/* Skaitītājs "3 / 12" + paraksts vienā joslā zem attēla */
+.lb-josla {
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  color: var(--color-bg);
+}
+.lb-skaits {
+  flex: none;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+.lb-paraksts { font-size: 0.95rem; opacity: 0.85; }
+/* color-mix ar var() iekšā — TIKAI @supports blokā. Blakus rezervei tas nestrādā: deklarācija ar var() parsēšanā
+   vienmēr ir derīga, tāpēc pārraksta rezervi, un vecajā Safari (<16.2) aprēķinā kļūst nederīga → caurspīdīgs. */
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .lb { background: color-mix(in srgb, var(--color-ink) 90%, transparent); }
+  .lb-poga { border-color: color-mix(in srgb, var(--color-bg) 35%, transparent); background: color-mix(in srgb, var(--color-bg) 12%, transparent); }
+  .lb-skaits { background: color-mix(in srgb, var(--color-bg) 14%, transparent); }
+}
+
+/* Sīktēliem kursoru + fokusa rāmi (kailajam <img data-lightbox>) */
+[data-lightbox] { cursor: zoom-in; }
+
+@media (max-width: 640px) {
+  .lb-iepr { left: 8px; }
+  .lb-nak  { right: 8px; }
+  .lb-aizvert { top: 12px; right: 12px; }
+}

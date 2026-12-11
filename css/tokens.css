@@ -1,0 +1,84 @@
+/* ============================================================
+   STUDIJAS TOKENU KONTRAKTS (dialekts B — pilnie vārdi)
+   ------------------------------------------------------------
+   NOSAUKUMI IR NEMAINĪGI. Vērtības = klienta āda (aizpilda no
+   brief + apstiprinātās skices, skat. /tokeni-no-brief skill).
+   nekad tiešus hex. Tāpēc viena komponente izskatās pareizi
+   jebkurā klienta paletē.
+
+   A→B pārdēvēšanas karte (vecajiem projektiem, ja pārnes kodu):
+     --serif        → --font-display      --sans     → --font-body
+     --r / --r-sm   → --radius-md/-sm     --r-lg     → --radius-lg
+     --r-pill       → --radius-pill       --wrap     → --wrap (paliek)
+     --shadow-s/m/l → --shadow-sm/-md/-lg --muted    → --color-ink-muted
+     --cta          → --color-accent      --cta-d    → --color-accent-hover
+   ============================================================ */
+
+/* Marianna & Samuel v8 — klasisks, romantisks, minimāls (klienta paraugs; apstiprinātā skice A, 28.10.2026).
+   Monohroms: tuša uz gaiša papīra; krāsa tikai foto un dress code audumos. Nekādu tiešu hex ārpus šī faila. */
+:root {
+  /* ---- Krāsas (semantiskas — "kas tas ir", ne "kāda krāsa") ---- */
+  --color-bg: #F6F4EF;            /* papīrs (+ img/papirs.png grauds) — lapa telefonā, kartīte datorā, vārti */
+  --color-bg-alt: #E8E4DD;        /* datorā: gaišs lina fons ap kartīti (nekad zem teksta) */
+  --color-surface: #FBFAF7;       /* lauki, demo bloks */
+  --color-izdruka: #FFFFFF;       /* foto izdrukas balta mala (dress code kolāža, kā klienta paraugā) */
+  --color-uz-foto: #FFFFFF;       /* v11: monogramma uz sākuma foto lentes */
+  --oreols-foto: radial-gradient(ellipse 34% 46% at 50% 50%, rgba(28, 27, 25, 0.42), rgba(28, 27, 25, 0) 72%);   /* monogramma lasāma uz jebkura foto */
+  --enu-svg-foto: drop-shadow(0 0 16px rgba(28, 27, 25, 0.45)) drop-shadow(0 2px 6px rgba(28, 27, 25, 0.3));   /* v13: monogramma ir SVG → filter, ne text-shadow */
+  --enu-rsvp-foto: linear-gradient(to top, rgba(28, 27, 25, 0.86), rgba(28, 27, 25, 0.66) 34%, rgba(28, 27, 25, 0.14) 66%, rgba(28, 27, 25, 0.06));   /* 04.12: anketas virsraksts uz pāra kadra (paraugs 10c) */
+  --color-ink: #1C1B19;           /* mīksti melns, ne #000 (15.6:1 pret bg) */
+  --color-ink-muted: #6E6A64;     /* pelēks teksts (≥4.5:1 pret bg) — parauga gaišais pelēkais tekstam neder */
+  --color-heading: var(--color-ink);
+  --color-accent: #1C1B19;        /* monohroms: akcents = tuša (fokuss, poga, saites) */
+  --color-accent-hover: #3A3834;
+  --color-on-accent: #F6F4EF;
+  --color-accent-soft: #ECE9E3;
+  --color-line: #D9D4CB;          /* dekoratīvas matlīnijas (atskaites atdalītāji, kartītes mala) */
+  --color-line-strong: #8A857D;   /* lauku apakšsvītra (≥3:1 — WCAG 1.4.11) */
+  --color-error: #8A2A1F;         /* formas un paroles kļūda — vienīgā funkcionālā krāsa */
+  --color-vasks: #6B1F2A;         /* aploksnes vaska zīmogs + kalendāra aplis (v7 aploksne atjaunota 28.10) */
+  --color-vasks-tumss: #4F151E;
+  --color-on-vasks: #F6F4EF;
+  --color-wa: #1FAF54;            /* forma-wa-mailto kontrakts (WA šeit nelieto) */
+  --color-wa-deep: #169445;
+
+  /* v13: tumšā plāksne (līgavas paraugs 07) un programmas ikonu apļi */
+  --color-plaksne: #2B2522;
+  --color-uz-plaksnes: #F6F4EF;       /* 13.7:1 pret plāksni */
+  --color-uz-plaksnes-muted: #CFC8BD; /* 9.1:1 */
+  --color-plaksne-linija: rgba(246, 244, 239, 0.36);
+  --color-ikona-fons: #EBE5DA;
+
+  /* Dress code toņi (Katrīnas palete 27.10; v11 apļi — tīra krāsa, bez auduma) */
+  --color-dress-1: #E8B6BC;       /* maigi rozā */
+  --color-dress-2: #A8346A;       /* ogu / fuksija */
+  --color-dress-3: #6E2B56;       /* plūme */
+  --color-dress-4: #949E48;       /* olīvu */
+  --color-dress-5: #F0B28E;       /* persiks */
+  --color-dress-6: #E9D594;       /* krējuma dzeltens */
+
+
+  /* ---- Tipogrāfija (self-hosted, fonts/fonts.css) ---- */
+  --font-display: "Noto Serif Display Cond", "Bodoni 72", Didot, Georgia, serif;   /* v13: Noto Serif Display ExtraCondensed 300–600 — cipari un lielo burtu virsraksti (arī kirilica). Rokraksts (ITC Edwardian Script) lapā tikai kontūrās un reljefā */
+  --font-body: Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;      /* v12: Manrope 400 teksts, 500 etiķetes (līgavas „Diploma Script + Manrope”) */
+
+  /* ---- Forma (papīrs: asi stūri) ---- */
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-pill: 999px;
+
+  /* ---- Dziļums (silta, mīksta ēna — tikai kartīte datorā un lightbox) ---- */
+  --shadow-sm: 0 1px 2px rgba(28, 27, 25, 0.05), 0 2px 8px rgba(28, 27, 25, 0.04);
+  --shadow-md: 0 6px 18px rgba(28, 27, 25, 0.08);
+  --shadow-lg: 0 18px 50px rgba(28, 27, 25, 0.12);
+  --shadow-izdruka: 0 0 0 1px rgba(28, 27, 25, 0.06), 0 1px 1px rgba(28, 27, 25, 0.06);   /* plakana izdruka kā paraugā; matlīnija, lai balta mala nepazūd papīrā */
+
+  /* ---- Ritms un kustība ---- */
+  --wrap: 36rem;                  /* teksta kolonna */
+  --wrap-plats: 72rem;            /* v11 dators: galvene, divu kolonnu sadaļas */
+  --header-h: 3.5rem;             /* v11: lipīga galvene ar izvēlni (anketa tikai tur) */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 220ms;
+  --dur-reveal: 900ms;            /* maigās parādīšanās */
+}

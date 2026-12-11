@@ -1,0 +1,75 @@
+/* ============================================================
+   SĀKUMS (v11) — līgavas video stilā, skice A tīrā izpildījumā (Marts 04.11):
+   papīrs, pa vidu pilna platuma slīdoša pāra foto josla (bez spraugām un melnām malām) ar baltu monogrammu,
+   zem tās datums un „Нажмите, чтобы открыть”; bāli reljefa ornamenti. Lente slīd TIKAI šeit.
+   Viss ekrāns ir viena <button> (RU/EN — atsevišķi virs tās). Fixed → ĀRPUS .lapa (container-type gotcha).
+   ============================================================ */
+#ievads {
+  position: fixed; inset: 0; z-index: 300;
+  background: var(--color-bg) url(../img/papirs.png) repeat; background-size: 128px 128px;
+  overflow: hidden; transition: opacity .6s var(--ease);
+}
+#ievads[hidden], html:not(.js) #ievads, html.atverts #ievads { display: none; }
+#ievads.prom { opacity: 0; pointer-events: none; }
+html.gate { overflow: hidden; }                              /* aiz sākuma ekrāna lapa neritinās (ritenis, vilkšana) */
+#ievads { overscroll-behavior: contain; }
+
+.ievads__lang { position: absolute; top: .5rem; right: .5rem; z-index: 2; }
+
+.ievads__atvert {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.4rem; gap: clamp(.9rem, 3vh, 1.75rem); gap: clamp(.9rem, 3svh, 1.75rem);
+  padding: 3.5rem 0 2.5rem; border: 0; background: none; color: var(--color-ink);
+  font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.ievads__atvert:focus-visible { outline: none; }                               /* rāmis ap visu ekrānu — ne; zem mājiena */
+.ievads__atvert:focus-visible .ievads__majiens { outline: 2px solid var(--color-ink); outline-offset: .6rem; }
+
+#ievads .ievads__orn { flex-shrink: 1; width: min(86vw, 30rem); min-height: 0; opacity: .85; }   /* stūru pāris (style.css .orn-rinda); zemā logā saraujas ornamenti, ne foto */
+.ievads__wed { margin: 0; }
+
+/* Foto josla: četras vienādas kopas pēc kārtas → translateX(-25%) = bezšuvju cilpa arī ļoti platos un zemos logos */
+.ievads__josla { position: relative; display: block; flex-shrink: 0; width: 100%; height: 44vh; height: 44svh; max-height: 34rem; overflow: hidden; }
+.ievads__lente { display: flex; height: 100%; width: max-content; animation: ievads-lente 60s linear infinite; }
+.ievads__lente img { flex: none; height: 100%; width: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+@keyframes ievads-lente { to { transform: translateX(-25%); } }
+/* Monogramma vienmēr lasāma: maigs tintes oreols centrā, ne melns bloks */
+.ievads__josla::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--oreols-foto);
+}
+.ievads__mono {
+  position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
+  color: var(--color-uz-foto);
+}
+.ievads__mono .edw {                                          /* v13: Edwardian M&S kontūras (edw:mono viewBox 2,495 : 1) */
+  width: auto; height: 7.5rem; height: clamp(5rem, 15vh, 9.5rem); height: clamp(5rem, 15svh, 9.5rem); aspect-ratio: 2.495;
+  filter: var(--enu-svg-foto);
+}
+
+.ievads__datums { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 10vw, 3.75rem); letter-spacing: .03em; padding-inline-start: .03em; line-height: 1; font-variant-numeric: lining-nums; }
+.ievads__majiens { display: block; margin: 0; }
+
+/* Zemi logi: josla paliek pilnā augstumā, saraujas/pazūd ornamenti */
+@media (min-aspect-ratio: 5/4) and (max-height: 800px) {     /* klēpjdatori 1366×657, 1280×720, 1024×768 */
+  .ievads__josla { height: 40vh; height: 40svh; }
+  #ievads .ievads__orn { width: min(40vw, 11rem); }
+  .ievads__wed { display: none; }
+}
+@media (min-height: 561px) and (max-height: 700px) { .ievads__atvert { padding-bottom: 1.5rem; gap: .9rem; } }
+@media (min-height: 561px) and (max-height: 620px) { #ievads .ievads__orn { display: none; } }
+@media (max-height: 560px) {
+  #ievads .ievads__orn { width: min(40vw, 11rem); }
+  .ievads__josla { height: 40vh; height: 40svh; }
+  .ievads__wed { display: none; }
+}
+@media (max-height: 560px) and (orientation: landscape) {    /* telefons guļus */
+  #ievads .ievads__orn { display: none; }
+  .ievads__atvert { padding: 3.5rem 0 1rem; gap: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ievads__lente { animation: none; }
+  #ievads { transition: none; }
+}

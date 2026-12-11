@@ -1,0 +1,501 @@
+/* ============================================================
+   Marianna & Samuel v13 — pāra 25.11 komentāri (skices skices/skice-v13-* apstiprinātas 03.12 ar labojumiem).
+   Burtveidoli: ITC Edwardian Script TIKAI kā kontūras (vārdi, monogramma — inline SVG) un reljefa attēli („July”, „Dress code”) ·
+   Noto Serif Display ExtraCondensed (cipari un lielo burtu virsraksti, arī kirilica; nekad itāliks) · Manrope (viss pārējais).
+   Papīrs visā platumā; augšā lipīga galvene ar izvēlni (anketas saite — tikai tur). Datorā (≥64em) divu kolonnu sadaļas.
+   .lapa = container-type: inline-size → izmēri cqi (priekšā vw rezerve); fixed elementi (sākums, lightbox) ĀRPUS .lapa.
+   ============================================================ */
+
+/* ---------- Valodas: dublētie spani, CSS slēpj otru (valoda.js maina tikai <html lang>) ---------- */
+:root:lang(ru) [data-t]:lang(en),
+:root:lang(en) [data-t]:lang(ru) { display: none !important; }
+
+/* ---------- Pamats ---------- */
+html { scroll-behavior: auto; scroll-padding-top: var(--header-h); }
+section[id] { scroll-margin-top: 0; }                       /* galvenes atkāpi jau dod scroll-padding-top — citādi dubulta */
+body {
+  font-family: var(--font-body); font-weight: 400; color: var(--color-ink);
+  font-variant-numeric: lining-nums;                         /* Raleway noklusēti vecstila cipari — laikiem un datumiem vienā augstumā */
+  background: var(--color-bg) url(../img/papirs.png) repeat; background-size: 128px 128px;
+  overflow-x: hidden; overflow-x: clip;                      /* vārdu vijumi un ziedi nekad nepaplašina lapu */
+}
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 0; }
+h1:focus { outline: none; }                                  /* fokuss uz #vardi tikai programmatiski (pēc sākuma ekrāna) */
+strong { font-weight: 500; color: var(--color-ink); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .25em; text-decoration-color: var(--color-line-strong); }
+a:hover { text-decoration-color: var(--color-ink); }
+.vietturis { color: var(--color-ink-muted); }
+a, button, input, select, textarea, [tabindex] { scroll-margin-block: 1rem 1.5rem; }
+
+.lapa {
+  position: relative;
+  container-type: inline-size;
+  overflow-x: clip;                                          /* telefonā vārdu vijumus un ziedus apgriež ekrāna mala */
+}
+@supports not (overflow-x: clip) { main, .noslegums { overflow-x: hidden; } }   /* Safari ≤ 15: hidden uz .lapa salauztu lipīgo galveni */
+
+/* Etiķetes (Wedding, Save the date, Дамы, Джентльмены, lauku nosaukumi) — izretināti lielie burti */
+.etikete {
+  font-family: var(--font-body); font-weight: 500; font-size: .75rem; line-height: 1.4;
+  letter-spacing: .32em; padding-inline-start: .32em; text-transform: uppercase;
+  color: var(--color-ink-muted); margin: 0 0 1rem;
+}
+/* Edwardian kontūras (tools/fonti-v13.py vardi): katrs vārds vienreiz <defs>, kompozīcijas ar <use>; krāsa = currentColor.
+   Defs un ikonu sprite ārā no plūsmas — 0×0 inline SVG citādi atstātu tukšu rindu lapas augšā. */
+.edw-defs, .ik-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.edw { display: block; width: 100%; height: auto; fill: currentColor; overflow: visible; }
+
+/* Bāli reljefa stūra ornamenti kā apvilktajā paraugā: VIENS stūra rotājums četros pagriezienos — pāris virs „Wedding”,
+   vertikāli apgriezts pāris zem vārdiem (augšā karājas, apakšā stāv). Stūri ir fons rindas malās (katrs reljefēts savā pagriezienā —
+   gaisma visur no augšas kreisās; tools/orn-reljefs.py): telefonā sprauga kā paraugā, datorā stūri ietver vārdu rindu. */
+.orn-rinda {
+  display: block; width: min(90vw, 34rem); width: min(90cqi, 34rem); aspect-ratio: 3.309; margin: 0 auto;   /* (2 + 0,19 sprauga) × stūra proporcija 1,511 (tools/orn-reljefs.py izdrukā) */
+  background-repeat: no-repeat; background-size: auto 100%; background-position: left center, right center;
+  opacity: .75; pointer-events: none;   /* paraugā ļoti bāls aklspiedums */
+}
+.orn-rinda--augsa { background-image: url(../img/orn-aug-k.webp), url(../img/orn-aug-l.webp); }
+.orn-rinda--apaksa { background-image: url(../img/orn-apa-k.webp), url(../img/orn-apa-l.webp); }
+
+/* Reljefa uzraksti („July”, „Dress code”) — iespiesti papīrā kā līgavas paraugā (tools/fonti-v13.py reljefi; gaisma no augšas kreisās) */
+.reljefs {
+  position: absolute; left: 50%; top: 50%; z-index: 0; max-width: none; height: auto;
+  transform: translate(-50%, -50%); pointer-events: none; user-select: none;
+}
+
+/* Valodu slēdzis RU / EN (sākums, galvene, noslēgums) */
+.valoda { display: flex; gap: .25rem; }
+.lang-btn {
+  min-width: 44px; min-height: 44px; padding: 0 .4rem; border: 0; background: none;
+  font: 500 .8125rem/1 var(--font-body); letter-spacing: .14em; color: var(--color-ink-muted);
+  text-decoration: none;
+}
+.lang-btn[aria-pressed="true"] { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .45em; }
+.lang-btn:hover { color: var(--color-ink); }
+
+/* ---------- GALVENE (studijas nav-burger kopija; āda šeit) ---------- */
+.galva .navb__inner { max-width: var(--wrap-plats); min-height: var(--header-h); padding: 0 .5rem 0 1rem; gap: .5rem; }
+.galva__mono { min-height: 44px; display: inline-flex; align-items: center; color: var(--color-ink); }
+.galva__mono .edw { width: auto; height: 2.25rem; aspect-ratio: 2.495; }   /* M&S monogramma (edw:mono viewBox) */
+.galva { background: var(--color-bg) url(../img/papirs.png) repeat; background-size: 128px 128px; -webkit-backdrop-filter: none; backdrop-filter: none; }   /* ciets papīrs, bez blur */
+.galva .navb__link {
+  border-radius: 0; padding: 1rem .55rem; color: var(--color-ink);
+  font: 500 .75rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase;
+}
+.galva .navb__link:hover { background: none; color: var(--color-ink); text-decoration: underline; text-underline-offset: .55em; }
+.galva .navb__link[aria-current="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .55em; }
+.galva .navb__toggle span { height: 1.5px; }
+.galva.is-scrolled { box-shadow: none; }                      /* tikai matlīnija — bez ēnas (plakans papīrs) */
+@media not all and (max-width: 900px) {                      /* precīzs MOBILE_MQ (max-width: 900px) pretstats — bez pārklāšanās pie 900 px */
+  .galva .navb__inner { display: grid; grid-template-columns: 1fr auto 1fr; padding-inline: 1rem; }   /* izvēlne tieši uz lapas ass */
+  .galva__mono { justify-self: start; margin-right: 0; }
+  .galva .navb__panel { margin: 0; gap: .25rem; }
+  .galva__lang { justify-self: end; }
+}
+@media (max-width: 900px) {
+  .galva .navb__panel { padding: .5rem 1.25rem 1.25rem; box-shadow: none; max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; }   /* guļus arī „Анкета” sasniedzama */
+  .galva .navb__link { padding: 1rem .25rem; font-size: .8125rem; border-bottom: 1px solid var(--color-line); }
+  .galva .navb__link:last-child { border-bottom: 0; }
+}
+
+/* ---------- SĀKUMS (hero): kaligrāfija ved, ornamenti virs un zem vārdiem; statisks (lapā sākuma kustības nav) ---------- */
+.sakums {
+  position: relative; text-align: center; container-type: inline-size;
+  padding: clamp(1rem, 5vw, 3.5rem) 0 clamp(3.5rem, 14vw, 5rem); padding: clamp(1rem, 5cqi, 3.5rem) 0 clamp(3.5rem, 14cqi, 5rem);
+}
+.sakums__orn { margin-bottom: clamp(.75rem, 5vw, 1.75rem); margin-bottom: clamp(.75rem, 5cqi, 1.75rem); }
+.sakums__orn--zem { margin: clamp(.75rem, 4vw, 1.5rem) auto 0; margin: clamp(.75rem, 4cqi, 1.5rem) auto 0; }
+.sakums__wed { margin-bottom: .5rem; }
+/* Vārdi (v13, skice 1): Edwardian kontūras; telefonā divās rindās („& Samuel” nobīdīts pa labi), datorā vienā */
+.vardi { position: relative; z-index: 1; margin: 0; color: var(--color-ink); line-height: 1; }
+.vardi__2r { display: block; width: min(90vw, 30rem); width: min(90cqi, 30rem); margin: 0 auto; }
+.vardi__1r { display: none; }
+.sakums__aicin .rinda { display: block; }
+.sakums__aicin {
+  max-width: 19rem; margin: 1.5rem auto 1.75rem;
+  font-family: var(--font-body); font-weight: 400; font-size: .8125rem; line-height: 1.9;
+  letter-spacing: .24em; padding-inline-start: .24em; text-transform: uppercase; color: var(--color-ink-muted);
+}
+/* Datums (v14, Marianna 09.12): 27 / 07 / 2027 vienā stabiņā lapas vidū, „27” pieķēries pie „07” nulles, cipari tieši virs „July” vidus.
+   v13: šaurais Noto Serif Display; aiz cipariem iespiests „July” — v14 maigāks, tikai fonā. */
+.datums { position: relative; margin: 0; font-family: var(--font-display); font-weight: 400; line-height: .9; }
+.datums time { position: relative; z-index: 1; display: inline-flex; flex-direction: column; align-items: center; }
+.datums__d, .datums__m, .datums__g { display: block; font-size: min(21vw, 8rem); font-size: min(21cqi, 8rem); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; }
+.datums__m, .datums__g { margin-top: -.14em; }   /* cipari 0,724 em augsti rindā 0,9 em → atstarpe starp rindām ≈ 0,03 em: „27” gandrīz pieskaras „07” (līgava: „pievienots pie nulles”) */
+.reljefs--jul { width: min(62vw, 24rem); width: min(62cqi, 24rem); opacity: .7; }   /* 09.12 vakarā: pats attēls jau gaišāks (fonti-v13.py reljefi) */
+.vieta { margin-top: 1.75rem; }
+.vieta__zim { display: block; width: min(88vw, 22.6rem); width: min(88cqi, 22.6rem); height: auto; margin: 0 auto .75rem; }   /* v14: muižas zīmējums virs adreses; attēls centrēts pēc torņa (kreisajā pusē caurspīdīga rezerve) → platums ×738/653, lai zīmējums paliek v14 lielumā */
+.vieta__l { margin-bottom: .5rem; }
+.vieta__nos { margin: 0 0 .5rem; font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; letter-spacing: .04em; text-transform: uppercase; }
+.vieta__nos a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--color-ink); text-underline-offset: .3em; }
+.vieta__adr { margin: 0; color: var(--color-ink-muted); font-size: .9375rem; }
+.nelauzt { white-space: nowrap; }                             /* „LV-3120” nepārlūzt pie defises */
+
+/* Foto pāris (v14, Marianna 09.12 pēc parauga): liels krāsains kadrs, mazs melnbalts pāri tā apakšmalai — pāreja uz nākamo daļu.
+   Mazā kadra negatīvā augšmala ir % no platuma → pārklāšanās vienāda jebkurā izmērā. A = pēc adreses (agrāk kartuša), B = aiz stāsta. */
+.paris { position: relative; width: min(100%, 34rem); margin: 0 auto; }
+.paris--a { margin-top: 3.25rem; margin-top: clamp(3rem, 14cqi, 4.5rem); }
+.paris__liela { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.paris__maza {
+  position: relative; display: block; width: 42%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  margin: -28% auto 0; border: 4px solid var(--color-bg);
+}
+.paris__datums {
+  margin: 1.25rem 0 0; color: var(--color-ink); text-align: center;
+  font-family: var(--font-display); font-weight: 400; font-size: 2.75rem; font-size: clamp(2.5rem, 12cqi, 3.75rem);
+  line-height: 1; letter-spacing: .01em; font-variant-numeric: lining-nums;
+}
+
+/* ---------- Sadaļas (kopīgais ritms; virsraksti — šaurs serifs, tikai lielie burti) ---------- */
+.sadala { position: relative; padding: clamp(3.5rem, 16vw, 5.5rem) clamp(1.25rem, 7vw, 2.75rem); padding: clamp(3.5rem, 16cqi, 5.5rem) clamp(1.25rem, 7cqi, 2.75rem); text-align: center; }
+.sadala h2 {
+  margin: 0 0 1.75rem; font-family: var(--font-display); font-weight: 400;
+  font-size: 2.1rem; font-size: clamp(2rem, 9.4cqi, 3.25rem); line-height: 1.08;
+  letter-spacing: .02em; padding-inline-start: .02em; text-transform: uppercase; color: var(--color-ink);
+  text-wrap: balance;
+}
+.teksts { max-width: 34ch; margin: 0 auto 1.1rem; color: var(--color-ink-muted); line-height: 1.65; text-wrap: pretty; }
+/* Svarīgā info izcelta (līgava: „чтобы заостряли на нужной инфе внимание”) */
+.izcelts { max-width: 30ch; margin: 0 auto 1.25rem; font-size: 1.1875rem; line-height: 1.55; color: var(--color-ink); text-wrap: pretty; }
+.izcelts strong {
+  display: block; margin-top: .35rem; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  letter-spacing: .03em; padding-inline-start: .03em; line-height: 1.15; text-wrap: balance;
+  font-size: clamp(1.6rem, 7vw, 1.85rem); font-size: clamp(1.6rem, 7cqi, 1.85rem);
+}
+/* Plāksne (v13, līgavas paraugs 07 „ДЕТАЛИ”): tumša figūra — elipses kupoli augšā un apakšā, vidū platāka josla ar „pleciem”,
+   iekšā matlīnijas kontūra. Kupola augstums --plaksne-r; teksts sākas kupola platākajā daļā. */
+.kartite {
+  --plaksne-r: clamp(2.75rem, 13vw, 3.5rem); --plaksne-r: clamp(2.75rem, 13cqi, 3.5rem);
+  --plaksne-plecs: .875rem;                                  /* cik vidus josla platāka par kupoliem katrā pusē */
+  position: relative; z-index: 1; isolation: isolate;
+  max-width: 27rem; max-width: min(27rem, calc(100% - 2 * var(--plaksne-plecs))); margin: 2.25rem auto 0;
+  padding: calc(var(--plaksne-r) * .7) 1.5rem calc(var(--plaksne-r) * .75);
+  background: var(--color-plaksne); color: var(--color-uz-plaksnes); text-align: center;
+  border-radius: 50% / var(--plaksne-r);
+}
+.kartite::before {                                           /* platākā vidus josla → pleci zem augšējā un virs apakšējā kupola */
+  content: ""; position: absolute; z-index: -1; inset: var(--plaksne-r) calc(-1 * var(--plaksne-plecs)); border-radius: .3rem;
+  background: var(--color-plaksne);
+}
+.kartite::after {                                            /* iekšējā matlīnija */
+  content: ""; position: absolute; inset: .5rem; pointer-events: none;
+  border: 1px solid var(--color-plaksne-linija); border-radius: 50% / calc(var(--plaksne-r) - .5rem);
+}
+.kartite__h {
+  margin: 0 0 .9rem; color: var(--color-uz-plaksnes); font-family: var(--font-display); font-weight: 400; font-size: 1.6rem;
+  letter-spacing: .06em; padding-inline-start: .06em; text-transform: uppercase; line-height: 1.15; text-wrap: balance;
+}
+.kartite__teksts { margin: 0 auto .9rem; max-width: 30ch; color: var(--color-uz-plaksnes-muted); line-height: 1.65; text-wrap: pretty; }
+.kartite__teksts--liels { font-size: 1.125rem; line-height: 1.55; color: var(--color-uz-plaksnes); }
+.kartite > :last-child { margin-bottom: 0; }
+.kartite strong { color: var(--color-uz-plaksnes); }
+.kartite a { text-decoration-color: var(--color-plaksne-linija); }
+.kartite a:hover { text-decoration-color: currentColor; }
+.kartite .vietturis { color: var(--color-uz-plaksnes-muted); }
+.kartite :focus-visible { outline-color: var(--color-uz-plaksnes); }
+
+/* Mūsu stāsts: lente ar horizontālu ritināšanu (scroll-snap) */
+.lente {
+  list-style: none; margin: 0 calc(-1 * clamp(1.25rem, 7vw, 2.75rem)); margin: 0 calc(-1 * clamp(1.25rem, 7cqi, 2.75rem));
+  padding: 0 clamp(1.25rem, 7vw, 2.75rem) .75rem; padding: 0 clamp(1.25rem, 7cqi, 2.75rem) .75rem;
+  display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(1.25rem, 7vw, 2.75rem); scroll-padding-inline: clamp(1.25rem, 7cqi, 2.75rem);
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.lente__kadrs { flex: 0 0 68%; scroll-snap-align: start; }
+.lente__kadrs img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.lente__paraksts { margin: .6rem 0 0; font-size: .875rem; letter-spacing: .04em; color: var(--color-ink-muted); }
+.lente:focus-visible { outline-offset: -2px; }
+.stasts__h3 {
+  margin: 2.75rem 0 .75rem; font-family: var(--font-display); font-weight: 400; font-size: 1.625rem; line-height: 1.15;
+  letter-spacing: .04em; padding-inline-start: .04em; text-transform: uppercase;
+}
+.garais__ievads { max-width: 32ch; margin: 0 auto 1.5rem; font-size: 1.125rem; line-height: 1.6; color: var(--color-ink); text-wrap: pretty; }
+.stasts__riga { margin-top: 2.25rem; }
+
+/* Laika atskaite + kalendārs */
+.atskaites { padding-top: clamp(3rem, 12vw, 4rem); padding-top: clamp(3rem, 12cqi, 4rem); }
+.atskaites__save { margin-bottom: .75rem; }
+.atskaite { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 26rem; margin: 0 auto; }
+.atskaite__vieniba { display: grid; justify-items: center; gap: .3rem; padding: .25rem 0 .35rem; border-left: 1px solid var(--color-line); }
+.atskaite__vieniba:first-child { border-left: 0; }
+.atskaite__num { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 13.5vw, 4.25rem); font-size: clamp(2.6rem, 13.5cqi, 4.25rem); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.atskaite__lab { font-size: .6875rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--color-ink-muted); }
+.atskaite__pec { grid-column: 1 / -1; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; letter-spacing: .03em; text-transform: uppercase; }
+.atskaites__sub { margin: 1.25rem 0 0; color: var(--color-ink-muted); }
+.kal { width: min(100%, 17.5rem); margin: 2.75rem auto 0; }
+.kal__men { margin: 0 0 .75rem; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; letter-spacing: .06em; text-transform: uppercase; }
+.kal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0; text-align: center; font-size: .9375rem; font-variant-numeric: lining-nums tabular-nums; }
+.kal__grid > span { position: relative; padding: .35rem 0; line-height: 1.3; }
+.kal__d { color: var(--color-ink-muted); font-size: .6875rem; font-weight: 500; letter-spacing: .12em; }
+.kal__diena { font-weight: 500; }
+.kal__aplis { position: absolute; left: 50%; top: 50%; width: 2.6rem; height: 2.6rem; transform: translate(-50%, -50%); color: var(--color-vasks); overflow: visible; }
+.kal__aplis ellipse { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .9s var(--ease) .4s; }
+.kal.in .kal__aplis ellipse, html:not(.js) .kal__aplis ellipse { stroke-dashoffset: 0; }
+
+/* Programma (v13, skice 3 + līgavas paraugs 03): pāra foto arkā, pieturas ar ikonām uz vertikālas līnijas */
+.arka {
+  width: min(48vw, 13.5rem); width: min(48cqi, 13.5rem); margin: 0 auto 1.75rem; padding: .4rem;
+  border: 1px solid var(--color-line-strong); border-radius: 100vmax 100vmax 0 0;
+}
+.arka__foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 100vmax 100vmax 0 0; }
+.programma__lead { max-width: 26rem; margin: -.75rem auto 2.25rem; font-size: 1.0625rem; line-height: 1.55; color: var(--color-ink-muted); text-wrap: balance; }
+.pieturas { list-style: none; margin: 0 auto; padding: 0; max-width: 23rem; text-align: left; }
+.pietura {
+  position: relative; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: 1rem; align-items: start;
+  padding-bottom: 1.4rem;
+}
+.pietura:last-child { padding-bottom: 0; }
+.pietura:not(:last-child)::before {                          /* līnija no apļa apakšas līdz nākamajam aplim */
+  content: ""; position: absolute; left: calc(1.375rem - .5px); top: 3.1rem; bottom: .35rem;
+  border-left: 1px solid var(--color-line-strong);
+}
+.pietura__ik {
+  grid-row: 1 / span 3; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--color-ikona-fons); color: var(--color-ink);
+}
+.pietura__ik svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.pietura__laiks { grid-column: 2; font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+.pietura__nos { grid-column: 2; margin-top: .15rem; font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
+.pietura__piez { grid-column: 2; margin-top: .3rem; font-size: .875rem; line-height: 1.45; color: var(--color-ink-muted); text-wrap: pretty; }
+.programma__piezime { max-width: 24rem; text-wrap: balance; margin: 2.25rem auto 0; color: var(--color-ink-muted); font-size: .9375rem; }
+
+/* Kā nokļūt */
+.karte__vieta { margin: 0 0 .35rem; font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; letter-spacing: .04em; text-transform: uppercase; }
+.karte__adrese { margin: 0 0 1.25rem; color: var(--color-ink-muted); font-size: .9375rem; }
+.karte__auto { max-width: 30ch; margin: 0 auto 1.5rem; line-height: 1.6; text-wrap: balance; }
+.karte__transfers { margin-top: 2.5rem; }
+
+/* Poga ar kontūru („Открыть в картах”) */
+.poga {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  padding: 0 1.75rem; padding-inline-start: calc(1.75rem + .26em);
+  border: 1px solid var(--color-ink); background: transparent; color: var(--color-ink); text-decoration: none;
+  font: 500 .75rem/1.2 var(--font-body); letter-spacing: .26em; text-transform: uppercase; text-align: center;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.poga:hover { background: var(--color-ink); color: var(--color-bg); }
+
+/* Dress code (v13, skice 4): „Dress code” iespiests papīrā aiz virsraksta, apļi TIKAI krāsā, vīriešiem tēls, bloks «Не надо» */
+.dress__galva { position: relative; padding: 1.25rem 0; }
+.dress__galva h2 { position: relative; z-index: 1; margin-bottom: 0; }
+.reljefs--dress { width: min(100vw, 44rem); width: min(100cqi, 44rem); }   /* „Dress code” visā ekrāna platumā */
+.dress__stils {
+  position: relative; z-index: 1; margin: .5rem 0 2.5rem; font-family: var(--font-body); font-weight: 500;
+  font-size: .8125rem; letter-spacing: .32em; padding-inline-start: .32em; text-transform: uppercase; color: var(--color-ink);
+}
+.dress__kam { margin: 2.25rem 0 .9rem; }
+.dress__lipigs > .dress__kam:first-child { margin-top: 0; }
+.dress__teksts { max-width: 34ch; margin: 0 auto 1.25rem; color: var(--color-ink-muted); line-height: 1.6; text-wrap: pretty; }
+.toni { list-style: none; margin: 0 auto 1.25rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; }
+.tonis { width: clamp(2.5rem, 11.5vw, 3.4rem); width: clamp(2.5rem, 11.5cqi, 3.4rem); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--color-line); }
+.tonis--1 { background: var(--color-dress-1); }
+.tonis--2 { background: var(--color-dress-2); }
+.tonis--3 { background: var(--color-dress-3); }
+.tonis--4 { background: var(--color-dress-4); }
+.tonis--5 { background: var(--color-dress-5); }
+.tonis--6 { background: var(--color-dress-6); }
+.kungi { max-width: 24rem; margin: 0 auto 1.25rem; }       /* vīriešu tēls: smokings, balts krekls, tauriņš (pāra kom. 04) */
+.kungi img { display: block; width: 100%; height: auto; }
+.dress__piezime { max-width: 30ch; text-wrap: balance; margin: 2rem auto 0; color: var(--color-ink-muted); font-size: .9375rem; }
+.nenado { margin: 3rem auto 0; max-width: 30rem; padding: 1.75rem 1rem 0; border: 1px solid var(--color-line-strong); background: var(--color-surface); }
+.nenado__h { margin: 0 0 .75rem; font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; letter-spacing: .06em; padding-inline-start: .06em; text-transform: uppercase; }
+.nenado__teksts { max-width: 30ch; margin: 0 auto 1.25rem; color: var(--color-ink-muted); line-height: 1.6; text-wrap: pretty; }
+.nenado__foto { position: relative; margin: 0 -1rem; }
+.nenado__foto img { display: block; width: 100%; height: auto; }
+.nenado__foto::after {                                      /* pārsvītrojums: viena plāna tintes diagonāle */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - .75px), var(--color-ink) calc(50% - .75px), var(--color-ink) calc(50% + .75px), transparent calc(50% + .75px));
+}
+.dress__ins {
+  margin: 3.25rem 0 1.25rem; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem;
+  letter-spacing: .06em; padding-inline-start: .06em; text-transform: uppercase;
+}
+
+/* Kolāža kā klienta paraugā: pārklājošas foto izdrukas ar baltu malu; kreisā un labā josla iziet pāri malai, vidējā guļ virsū.
+   x, y, w — % no kolāžas platuma (ģenerēts), augstums no bildes width/height + malas. */
+.kolaza {
+  position: relative; list-style: none; padding: 0;
+  margin: 0 calc(-1 * clamp(1.25rem, 7vw, 2.75rem)); margin: 0 calc(-1 * clamp(1.25rem, 7cqi, 2.75rem));
+  overflow-x: hidden; overflow-x: clip;                     /* malējās izdrukas apgriež ekrāna mala; ēnas lejā paliek */
+}
+@supports not (overflow-x: clip) {                          /* Safari ≤ 15: hidden padarītu kolāžu ritināmu un nogrieztu ēnas */
+  .kolaza { overflow: visible; -webkit-clip-path: inset(-2rem 0); clip-path: inset(-2rem 0); }
+}
+.kolaza::before { content: ""; display: block; padding-top: calc(var(--R) * 1%); }   /* augstums = R % no platuma */
+.kolaza__i { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) / var(--R) * 100%); width: calc(var(--w) * 1%); z-index: var(--z); }
+.kolaza__i a { display: block; background: var(--color-izdruka); box-shadow: var(--shadow-izdruka); }   /* mala un „polaroīda” apakša — ģenerētajā blokā */
+.kolaza__i img { display: block; width: 100%; height: auto; }
+@media (hover: hover) { .kolaza__i:hover { z-index: 5; } }  /* aizsegtā izdruka uznāk virsū pilnā augumā */
+.kolaza__i:has(> a:focus-visible) { z-index: 6; }          /* tikai tastatūras fokuss — pēc lightbox ar peli/pirkstu nepaliek pacelta */
+@supports not selector(:has(*)) { .kolaza__i:focus-within { z-index: 6; } }
+.kolaza__i a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+/* kolaza:sākums — ģenerēts, nelabo ar roku */
+.kolaza { --R: 299.0; }
+.kolaza__i a { padding: 2.8%; }
+.kolaza__i--pol a { padding-bottom: 21%; }
+.kolaza__i--1 { --x: 30.6; --y: 0; --w: 32; --z: 2; }
+.kolaza__i--2 { --x: -2.5; --y: 12.7; --w: 38.5; --z: 3; }
+.kolaza__i--3 { --x: 64.5; --y: 20.9; --w: 40; --z: 1; }
+.kolaza__i--4 { --x: 40; --y: 45.1; --w: 33; --z: 2; }
+.kolaza__i--5 { --x: -2; --y: 69.1; --w: 33.5; --z: 1; }
+.kolaza__i--6 { --x: 61; --y: 78.2; --w: 42; --z: 1; }
+.kolaza__i--7 { --x: 28.6; --y: 99.2; --w: 32; --z: 2; }
+.kolaza__i--8 { --x: -2.5; --y: 132.5; --w: 35.5; --z: 1; }
+.kolaza__i--9 { --x: 58.5; --y: 139.2; --w: 44; --z: 1; }
+.kolaza__i--10 { --x: 34; --y: 162; --w: 28; --z: 2; }
+.kolaza__i--11 { --x: -3.5; --y: 199.8; --w: 44; --z: 1; }
+.kolaza__i--12 { --x: 62; --y: 214.6; --w: 42; --z: 1; }
+.kolaza__i--13 { --x: 36.5; --y: 235.2; --w: 36; --z: 2; }
+.kolaza__i--14 { --x: -2; --y: 248.7; --w: 33; --z: 1; }
+/* kolaza:beigas */
+
+/* Dāvanas + nakšņošana */
+.davanas__bloks + .davanas__bloks { margin-top: 3.5rem; }
+
+/* Ziedu abonements (v13, skice 5): svarīgais tumšajā plāksnē, teksts sadalīts. Ziedi kā v12 izgriezumi, abi caurspīdīgi (Marts 04.12:
+   „vāze ar ziediem uz galda nav vajadzīga… tādus pašus ziedus kā transparent”): augšā klusās dabas ziedi pušķī no labās malas, apakšā krūmrožu pušķītis no kreisās */
+.ziedi { padding-top: 12rem; padding-top: calc(min(62cqi, 24rem) * .8 + .5rem); }   /* pušķis 900×718: augstums ≈ .8 platuma, −2,5rem augšā, ~3rem līdz etiķetei */
+.ziedi__pusks { position: absolute; z-index: 0; top: -2.5rem; right: -17%; width: min(62%, 24rem); width: min(62cqi, 24rem); height: auto; pointer-events: none; }
+.ziedi__etikete, .ziedi h2, .ziedi > p { position: relative; z-index: 1; }
+.sadala.garais h2 { font-size: 1.75rem; font-size: clamp(1.7rem, 7.6cqi, 2.6rem); line-height: 1.1; }
+.ziedi .kartite { margin: 2.25rem auto; }
+.ziedi__kartite .kartite__teksts--liels { color: var(--color-uz-plaksnes-muted); }   /* izceltais „цветочную подписку” — balts */
+/* Kallu vietā krūmrožu pušķītis (760×770) ienāk no kreisās malas; līgavas 25.11: „эти цветочки… более эстетичное” */
+.ziedi { padding-bottom: 12.5rem; padding-bottom: calc(min(60cqi, 16rem) * .85 + 1rem); }   /* vieta pušķītim zem teksta, ne virs tā */
+.ziedi__puskitis { position: absolute; z-index: 0; left: -15%; bottom: -2.5rem; bottom: calc(min(60cqi, 16rem) * -.17); width: min(60%, 16rem); width: min(60cqi, 16rem); height: auto; pointer-events: none; }   /* apakšējā ~17 % ir tikai kāti */
+.garais__vieta { margin: .5rem 0 0; font-size: .9375rem; }
+
+/* Pārsteigums (v13: ievads sadalīts, lūgums plāksnē) */
+.parsteigums__kartite { margin-top: 2.25rem; margin-bottom: 2.25rem; }
+.garais__kontakts { margin: 1rem auto 0; font-weight: 500; }
+.kontakts__tel { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.125rem; letter-spacing: .04em; text-decoration: underline; text-decoration-color: currentColor; }
+
+/* Anketa: forma-wa-mailto ar apakšsvītras laukiem */
+/* Anketa (04.12, līgavas paraugs 10c „sampling” + „ready to plan”; aizstāj skices 6 kolāžu): virs tās četru kadru rinda melnbaltā,
+   virsraksts un termiņš uz tumša pāra kadra visā platumā, forma zem tā */
+.fotorinda { display: grid; grid-template-columns: 1fr 1fr; gap: .375rem; }
+.fotorinda img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.rsvp { padding-top: .375rem; }   /* kadrs uzreiz zem rindas — viena foto plūsma kā paraugā */
+.rsvp__josla { position: relative; margin: 0 calc(-1 * clamp(1.25rem, 7vw, 2.75rem)) 2.5rem; margin: 0 calc(-1 * clamp(1.25rem, 7cqi, 2.75rem)) clamp(2.25rem, 10cqi, 3.25rem); }
+.rsvp__foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.rsvp__josla::after { content: ""; position: absolute; inset: 0; background: var(--enu-rsvp-foto); pointer-events: none; }
+.rsvp__virs { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 clamp(1.25rem, 7vw, 2.75rem) 2rem; padding: 0 clamp(1.25rem, 7cqi, 2.75rem) clamp(1.75rem, 9cqi, 3rem); }
+.rsvp__virs h2 { margin-bottom: 1.25rem; color: var(--color-uz-foto); }
+.rsvp__lead { margin: 0; color: var(--color-uz-foto); }
+.rsvp__lead .vietturis { color: var(--color-uz-plaksnes-muted); }
+.rsvp .fw { max-width: 26rem; margin: 0 auto; text-align: left; }
+.rsvp .fw-lauki, .rsvp .fw-lauki--viena { gap: 1.5rem; grid-template-columns: 1fr; }
+.rsvp .fw-etikete { text-wrap: balance; font-size: .75rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--color-ink-muted); }
+.rsvp .fw input, .rsvp .fw select {
+  min-height: 44px; padding: .55rem 0; border: 0; border-bottom: 1px solid var(--color-line-strong); border-radius: 0;
+  background-color: transparent; box-shadow: none; font-size: 1rem; color: var(--color-ink); font-family: var(--font-body);
+}
+.rsvp .fw select {
+  -webkit-appearance: none; appearance: none; padding-right: 1.75rem;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231C1B19' stroke-width='1.2'/%3E%3C/svg%3E") right .25rem center / .75rem no-repeat;
+}
+.rsvp .fw input:focus, .rsvp .fw select:focus, .rsvp .fw input:focus-visible, .rsvp .fw select:focus-visible { outline: none; border-bottom: 2px solid var(--color-ink); padding-bottom: calc(.55rem - 1px); }
+.rsvp .fw [aria-invalid="true"], .rsvp .fw [aria-invalid="true"]:focus { border-bottom: 2px solid var(--color-error); padding-bottom: calc(.55rem - 1px); box-shadow: none; }
+.rsvp .fw-lauks:has([aria-invalid="true"]) .fw-etikete { color: var(--color-error); }
+.rsvp .fw-lauks:has([required]) .fw-etikete::after { content: "\00a0*"; content: "\00a0*" / ""; }
+.rsvp .fw-lauks:has([aria-invalid="true"]) .fw-etikete::before { content: "!"; content: "!" / ""; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; margin-right: .6em; border-radius: 50%; background: var(--color-error); color: var(--color-bg); font-weight: 500; letter-spacing: 0; }
+.rsvp .fw-pogas { margin-top: 2.25rem; display: grid; gap: .75rem; justify-items: center; }
+.rsvp .fw-poga {
+  width: 100%; min-height: 52px; border-radius: 0; box-shadow: none; font-family: var(--font-body);
+  font-size: .75rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase;
+}
+.rsvp .fw-poga--epasts { background: var(--color-ink); color: var(--color-on-accent); }
+.rsvp .fw-poga--epasts:hover { background: var(--color-accent-hover); box-shadow: none; }
+.rsvp .fw-ka { color: var(--color-ink-muted); font-size: .875rem; }
+.rsvp .fw-demo { border-radius: 0; background: var(--color-surface); }
+
+/* Noslēgums */
+.noslegums { padding: clamp(3rem, 14vw, 5rem) 1.25rem clamp(2.5rem, 10vw, 3.5rem); padding: clamp(3rem, 14cqi, 5rem) 1.25rem clamp(2.5rem, 10cqi, 3.5rem); text-align: center; }
+.noslegums__ar { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; letter-spacing: .06em; padding-inline-start: .06em; text-transform: uppercase; }
+.noslegums__vardi { width: min(86vw, 26rem); width: min(86cqi, 26rem); margin: .75rem auto 1rem; color: var(--color-ink); }
+.noslegums__datums { margin: 0 0 1.25rem; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; letter-spacing: .08em; padding-inline-start: .08em; }
+.noslegums__jaut { margin: 0 0 1rem; color: var(--color-ink-muted); font-size: .9375rem; }
+.noslegums__jaut a { display: inline-flex; align-items: center; min-height: 44px; }
+.noslegums__lang { justify-content: center; }
+
+/* Lightbox: monohroms; pogas vienlaidu tušas apļi — redzami arī uz gaišiem foto (WCAG 1.4.11) */
+.lb-paraksts, .lb-skaits { font-family: var(--font-body); }
+.lb-poga { background: var(--color-ink); border: 1px solid var(--color-bg); color: var(--color-bg); }
+.lb-poga:hover { background: var(--color-accent-hover); }
+
+/* ---------- Planšete (≥48em): anketas foto rinda vienā rindā, kadrs plats (cits izgriezums caur <picture>) ---------- */
+@media (min-width: 48em) {
+  .fotorinda { grid-template-columns: repeat(4, 1fr); }
+  .rsvp__foto { aspect-ratio: 12 / 5; max-height: 80vh; max-height: 80svh; }
+}
+
+/* ---------- Dators (≥64em): papīrs visā platumā, divu kolonnu sadaļas, galvenē izvēlne ---------- */
+@media (min-width: 64em) {
+  /* Hero kā skicē „dators”: vārdi, uzruna un datums katrs vienā rindā — viss pirmajā ekrānā arī 1366×657 */
+  .sakums { max-width: 60rem; margin: 0 auto; padding-top: clamp(1rem, 3vh, 2.5rem); padding-top: clamp(1rem, 3svh, 2.5rem); }
+  /* Stūri ietver vārdu rindu (≈ 6 × vārdu izmērs), augstums pēc loga — datums paliek pirmajā ekrānā arī 1366×657 */
+  .sakums__orn { width: min(100%, 38rem); width: min(100%, 63cqi, 46rem, 88svh); aspect-ratio: auto; height: min(5.5rem, 10vh); height: min(5.5rem, 7.5cqi, 10svh); margin-bottom: .5rem; }
+  .sakums__orn--zem { margin-top: .5rem; }
+  .vardi__2r { display: none; }
+  .vardi__1r { display: block; width: min(46.5rem, 89.5vh); width: min(70cqi, 46.5rem, 89.5svh); margin: 0 auto; }   /* augstums ≈ 14 % loga; v14 rinda šaurāka (mazs „&”) → platums × 0,895, burti tikpat lieli */
+  .sakums__aicin { max-width: none; margin-block: clamp(.75rem, 2.5vh, 2rem) clamp(.5rem, 2vh, 1.5rem); margin-block: clamp(.75rem, 2.5svh, 2rem) clamp(.5rem, 2svh, 1.5rem); }
+  .sakums__aicin .rinda { display: inline; }
+  .datums__d, .datums__m, .datums__g { font-size: min(5rem, 9vh); font-size: min(8.5cqi, 5.25rem, 9svh); }   /* tās pašas kāpnes, augstums pēc loga */
+  .reljefs--jul { width: min(14rem, 31vh); width: min(28cqi, 14rem, 31svh); }
+  .vieta__nos { font-size: 1.5rem; }
+  .vieta { margin-top: clamp(.75rem, 2.5vh, 2rem); margin-top: clamp(.75rem, 2.5svh, 2rem); }
+  /* Foto pāris: lielais kadrs ietilpst logā (2:3 → platums ≤ 58 % loga augstuma) */
+  .paris { width: min(100%, 34rem, 58vh); width: min(100%, 34rem, 58svh); }
+  .divi { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; max-width: 62rem; margin: 0 auto; align-items: start; }
+  .divi > * { min-width: 0; }
+  .karte .divi { align-items: center; }
+  .karte__transfers { margin-top: 0; }
+  .davanas__bloks + .davanas__bloks { margin-top: 0; }
+  .sadalas-blakus { display: grid; grid-template-columns: 1fr 1fr; max-width: var(--wrap-plats); margin: 0 auto; align-items: start; }
+  .sadalas-blakus > .sadala { padding-top: clamp(3.5rem, 8vw, 5.5rem); padding-top: clamp(3.5rem, 8cqi, 5.5rem); }
+  /* Abi virsraksti vienā rindā un līmenī (atskaitei virs virsraksta ir „Save the date”) */
+  .sadalas-blakus h2 { font-size: min(2.75rem, 3.6vw); font-size: min(2.75rem, 3.6cqi); }
+  /* Programma (arka + 8 pieturas) ir 2× garāka par atskaiti → atskaite līp blakus, kamēr ritina programmu;
+     tās augšējā atkāpe paslīd zem galvenes (top: 0), saturs ietilpst arī 1366×657 */
+  .sadalas-blakus > .atskaites { position: sticky; top: 0; }
+  /* Dress code: info līp kreisajā kolonnā, garā kolāža ritinās labajā */
+  .dress__divi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 4rem; max-width: var(--wrap-plats); margin: 0 auto; align-items: start; }
+  .dress__info { grid-column: 1; grid-row: 1; align-self: stretch; }   /* izstiepta līdz 1. rindas augstumam — tā ir lipīgā bloka robeža */
+  /* Lipīgs ir IEKŠĒJAIS bloks: lipīgs režģa elements pats robežojas ar VISU režģi un uzslīdētu pāri «Не надо» 2. rindā */
+  .dress__lipigs { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .dress__ins-bloks { grid-column: 2; grid-row: 1; }
+  .dress__divi > .nenado { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: 1fr minmax(0, 20rem); grid-template-rows: 1fr auto auto 1fr; column-gap: 2rem; align-items: center; max-width: 46rem; margin: 3rem auto 0; padding: 1.75rem; text-align: left; }
+  .dress__divi > .nenado .nenado__foto { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+  .dress__divi > .nenado .nenado__h, .dress__divi > .nenado .nenado__teksts { grid-column: 1; margin-left: 0; }
+  .dress__divi > .nenado .nenado__h { grid-row: 2; }        /* virsraksts + teksts kopā, vertikāli centrā pret foto */
+  .dress__divi > .nenado .nenado__teksts { grid-row: 3; }
+  .dress__ins { margin-top: 0; }
+  .dress__ins-bloks .kolaza { margin: 0; overflow: visible; }  /* datorā izdrukas drīkst iziet pāri kolonnas malai — vietas pietiek */
+  /* Stāsts: visi 5 kadri vienā rindā, bez ritināšanas */
+  .lente { max-width: var(--wrap-plats); margin: 0 auto; padding: 0 0 .75rem; gap: 1rem; overflow: visible; scroll-snap-type: none; }
+  .lente__kadrs { flex: 1 1 0; min-width: 0; }
+  /* Ziedi: pušķi malās blakus teksta kolonnai, ne ekrāna malā; anketa: kadrs visā platumā */
+  .ziedi { padding-top: clamp(3.5rem, 8vw, 5.5rem); padding-top: clamp(3.5rem, 8cqi, 5.5rem); }
+  .sadala.ziedi > * { max-width: 40rem; margin-left: auto; margin-right: auto; }   /* .sadala.ziedi — citādi .sadala h2 margin (0,1,1) virsrakstu datorā nobīda pa kreisi */
+  .ziedi__pusks { top: 1.5rem; width: clamp(10rem, calc(50vw - 21rem), 22rem); width: clamp(10rem, calc(50cqi - 21rem), 22rem);
+                  right: calc(50% - 21rem - clamp(10rem, calc(50vw - 21rem), 22rem)); right: calc(50% - 21rem - clamp(10rem, calc(50cqi - 21rem), 22rem)); }   /* tieši pa labi no 40rem teksta kolonnas */
+  .ziedi { padding-bottom: clamp(4.5rem, 8vw, 6.5rem); padding-bottom: clamp(4.5rem, 8cqi, 6.5rem); }
+  .ziedi__puskitis { bottom: 2.5rem; width: clamp(9rem, calc(50vw - 22rem), 16rem); width: clamp(9rem, calc(50cqi - 22rem), 16rem);
+                 left: calc(50% - 21rem - clamp(9rem, calc(50vw - 22rem), 16rem)); left: calc(50% - 21rem - clamp(9rem, calc(50cqi - 22rem), 16rem)); }   /* tieši pa kreisi no 40rem teksta kolonnas */
+  .rsvp__josla { margin-bottom: 3.5rem; }
+  .parsteigums { max-width: 46rem; margin: 0 auto; }
+}
+
+/* ---------- Kustība: reveal lēns un mazs (900 ms, 10 px) ---------- */
+html.js .reveal { transform: translateY(10px); transition-duration: var(--dur-reveal); }
+html.js .reveal.in { transform: none; }
+
+/* ---------- Bez JS: viss redzams; slēpj tikai to, kas bez JS melotu vai nestrādātu ---------- */
+html:not(.js) .atskaite, html:not(.js) .atskaites__h, html:not(.js) .valoda { display: none; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .kal__aplis ellipse { transition: none; stroke-dashoffset: 0; }
+}
+
+/* ---------- QA režīms (?qa=1): bez animāciju un pāreju laika ---------- */
+html.qa *, html.qa *::before, html.qa *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; transition-delay: 0s !important; }
